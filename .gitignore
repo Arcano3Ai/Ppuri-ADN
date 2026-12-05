@@ -1,0 +1,18 @@
+# OS & Editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Raw original local source files in root (canonical copies live under assets/ and docs/)
+/video principal.mp4
+/QA Reject1.mp4
+/QA Reject2.mp4
+/QA Reject3.mp4
+/CancionBaile.mp3
+/CancionTranquila.mp3
+/personaje1.jpg
+/personaje2.jpg
+/personaje3.jpg
+/personaje4.jpg
+/Circuscompany Product, UX, QA, and Localization Audit Report (1).pdf
+/Multi-Agent AI Orchestrator Application — Sergio Adrián Pérez Villarreal.pdf

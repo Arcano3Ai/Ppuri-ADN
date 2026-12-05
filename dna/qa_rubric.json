@@ -1,0 +1,71 @@
+{
+  "rubric_version": "1.0.0",
+  "project": "circuscompany-character-dna-poc",
+  "target_character": "ppuri-wagzak-3d-clay",
+  "owner": "Sergio Adrián Pérez Villarreal",
+  "release_policy": "Any CRITICAL or AUTO_REJECT rule failure blocks asset promotion and routes the take to the QA Rejection Log.",
+  "rules": [
+    {
+      "id": "QA-01",
+      "name": "Visual Style & Clay Material Consistency",
+      "severity": "HIGH",
+      "criteria": [
+        "All character frames must maintain handcrafted matte 3D polymer clay shading with soft studio bounce lighting.",
+        "Zero mixing of 2D flat vector overlays, glossy plastic reflections, or ungrounded floating silhouettes."
+      ],
+      "pass_condition": "Consistent matte clay shader and grounded floor shadow across all poses and scenes.",
+      "fail_action": "Flag for re-generation with strict style-lock prompt and reference turnaround sheet."
+    },
+    {
+      "id": "QA-02",
+      "name": "Color Palette & Identity Lock",
+      "severity": "HIGH",
+      "criteria": [
+        "Body clay tone matches #7A4E2D within studio lighting tolerance.",
+        "Crown sprout maintains exact 3-leaf geometry in #6BBF59.",
+        "Mouth preserves the signature single upper white tooth and #F4A29E tongue accent."
+      ],
+      "pass_condition": "Exact 3-leaf sprout, single upper tooth, and brand HEX palette fidelity.",
+      "fail_action": "Reject frame/clip and re-anchor against Angle View 01."
+    },
+    {
+      "id": "QA-03",
+      "name": "Locale Persistence & 100% UI String Parity",
+      "severity": "CRITICAL",
+      "criteria": [
+        "Selected language (EN / ES / KR) must persist in state/localStorage across navigation and page reloads.",
+        "Zero untranslated CTAs, authentication modals, embedded previews, or lesson-kit callouts in the active locale."
+      ],
+      "pass_condition": "100% string parity across navigation, buttons, modals, badges, and persistent locale storage.",
+      "fail_action": "Block release until locale state lock and string parity audit pass."
+    },
+    {
+      "id": "QA-04",
+      "name": "Anatomical Integrity & Zero Ear Hallucination",
+      "severity": "CRITICAL",
+      "enforcement": "AUTO_REJECT",
+      "criteria": [
+        "ears_allowed is strictly false: zero external ears, bumps, or animal ear silhouettes allowed at any angle.",
+        "Hands preserve 4-fingered clay anatomy without extra limbs or fused fingers."
+      ],
+      "pass_condition": "Zero anatomical drift across front, 3/4, profile, and rear frames.",
+      "fail_action": "AUTO_REJECT — Quarantine asset under assets/video/qa_reject_* and log violation under QA RULE #04.",
+      "caught_examples": [
+        "assets/video/qa_reject_01_ears.mp4",
+        "assets/video/qa_reject_02_ears.mp4",
+        "assets/video/qa_reject_03_ears.mp4"
+      ]
+    },
+    {
+      "id": "QA-05",
+      "name": "Container Bounds, Layout Hygiene & Media Pacing",
+      "severity": "HIGH",
+      "criteria": [
+        "Zero clipped headers, truncated pills, floating layout ghosts, or uneven card heights.",
+        "Audio tracks and video takes maintain child-safe pacing, clean framing, and OCR-verified text."
+      ],
+      "pass_condition": "Zero horizontal overflow across mobile/desktop viewports and verified media playback controls.",
+      "fail_action": "Hold release for responsive layout & editorial QA pass."
+    }
+  ]
+}

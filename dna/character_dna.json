@@ -1,0 +1,153 @@
+{
+  "schema_version": "1.0.0",
+  "character_id": "ppuri-wagzak-3d-clay",
+  "display_name": "Ppuri (뿌리)",
+  "target_ecosystem": [
+    "WAGZAK",
+    "WAGZAK RUN",
+    "WAGZAK PLAY",
+    "Quiga"
+  ],
+  "author": {
+    "name": "Sergio Adrián Pérez Villarreal",
+    "email": "sergio@talentico.com.mx",
+    "location": "Nuevo León, México",
+    "role": "Multi-Agent AI Orchestrator & Systems Architect"
+  },
+  "visual_style": {
+    "medium": "3D handcrafted matte polymer / modeling clay",
+    "lighting": "Soft studio bounce lighting with gentle warm rim separation and grounded floor shadow",
+    "surface_texture": "Subtle tactile clay micro-imperfections; strictly non-glossy matte finish",
+    "aesthetic_tone": "Warm, joyful, approachable children's EdTech character silhouette"
+  },
+  "anatomy": {
+    "body_shape": "Single unified ovoid seed/root torso-head silhouette with no separate neck",
+    "ears_allowed": false,
+    "ear_constraint_note": "Strictly earless silhouette. Rounded head curves cleanly into the shoulders with zero external ears, ear bumps, or animal ear appendages.",
+    "head_crown": {
+      "feature": "3-leaf green sprout",
+      "leaf_count": 3,
+      "geometry": "Central upright small leaf flanked by two slightly longer outwardly curving leaves rooted smoothly at the crown apex"
+    },
+    "eyes": {
+      "count": 2,
+      "sclera_color": "#FFFFFF",
+      "pupil_color": "#1E1B18",
+      "style": "Large expressive round 3D clay eyes with centered dark charcoal pupils and subtle studio catchlights"
+    },
+    "mouth": {
+      "expression": "Warm cheerful smile or open expressive grin",
+      "upper_teeth_count": 1,
+      "tooth_position": "Single small rounded-square white upper tooth positioned on the character's upper-left (viewer's upper-right)",
+      "tongue_color": "#F4A29E"
+    },
+    "limbs": {
+      "arms": "Short stubby clay arms with 4-fingered hands (3 fingers + thumb)",
+      "legs": "Short sturdy cylindrical clay legs with rounded flat-bottomed feet"
+    }
+  },
+  "color_palette": {
+    "clay_body": "#7A4E2D",
+    "sprout_green": "#6BBF59",
+    "eye_white": "#FFFFFF",
+    "tongue_cheek_accent": "#F4A29E",
+    "primary_ink_pupils": "#1E1B18",
+    "ui_cream_background": "#FFFDF7",
+    "ui_clay_surface": "#FAF5EC",
+    "ui_sunny_yellow": "#FFD166",
+    "ui_qa_coral_alert": "#E05A47"
+  },
+  "forbidden_traits": [
+    "ears",
+    "extra_limbs",
+    "untranslated_ui_strings",
+    "clipped_containers",
+    "glossy_plastic_shaders",
+    "2d_flat_style_mixing",
+    "multiple_teeth_drift",
+    "missing_or_extra_sprout_leaves"
+  ],
+  "reference_assets": {
+    "turnaround_views": [
+      {
+        "id": "view_01",
+        "path": "assets/turnaround/character_view_01.png",
+        "label": "Angle View 01 — Front / Hero Reference",
+        "resolution": "1080x976"
+      },
+      {
+        "id": "view_02",
+        "path": "assets/turnaround/character_view_02.png",
+        "label": "Angle View 02 — Action & Pose Reference (6 Poses)",
+        "resolution": "1376x768"
+      },
+      {
+        "id": "view_03",
+        "path": "assets/turnaround/character_view_03.png",
+        "label": "Angle View 03 — Emotion & Expression Consistency (9 Expressions)",
+        "resolution": "1376x768"
+      },
+      {
+        "id": "view_04",
+        "path": "assets/turnaround/character_view_04.png",
+        "label": "Angle View 04 — 360° Full Turnaround Consistency (9 Angles)",
+        "resolution": "1376x768"
+      }
+    ],
+    "generated_scenes": [
+      {
+        "id": "scene_01",
+        "path": "assets/scenes/scene_01.png",
+        "caption": "Forest path storytelling beat with glowing sprout magic and interactive tablet foreground"
+      },
+      {
+        "id": "scene_02",
+        "path": "assets/scenes/scene_02.png",
+        "caption": "Mid-dance expressive pose preserving matte clay texture, single tooth, and earless silhouette"
+      },
+      {
+        "id": "scene_03",
+        "path": "assets/scenes/scene_03.png",
+        "caption": "Dynamic stepping movement in sunlit forest environment without anatomical drift"
+      }
+    ],
+    "approved_hero_video": "assets/video/hero_showcase.mp4"
+  },
+  "audio_and_music_alignment": {
+    "calm_track": {
+      "title": "씨앗에서 새싹으로 (\"From Seed to Sprout\")",
+      "path": "assets/audio/calm_kids_track.mp3",
+      "duration": "01:41",
+      "mood": "Gentle, calm children's song aligned with growth, curiosity, and early-learning pacing"
+    },
+    "dance_track": {
+      "title": "Upbeat Dance Track (Original Kids' Song)",
+      "path": "assets/audio/dance_track.mp3",
+      "duration": "01:44",
+      "mood": "Energetic, rhythmic dance track designed for movement, play breaks, and active kids' sessions"
+    }
+  },
+  "qa_gate_reference": {
+    "rubric_path": "dna/qa_rubric.json",
+    "rejected_takes": [
+      {
+        "id": "qa_reject_01",
+        "path": "assets/video/qa_reject_01_ears.mp4",
+        "rule_violated": "QA-04",
+        "reason": "Hallucinated bear-like clay ears and extra sprout stems on an earless character"
+      },
+      {
+        "id": "qa_reject_02",
+        "path": "assets/video/qa_reject_02_ears.mp4",
+        "rule_violated": "QA-04",
+        "reason": "Hallucinated side ears and altered 2-leaf stem geometry"
+      },
+      {
+        "id": "qa_reject_03",
+        "path": "assets/video/qa_reject_03_ears.mp4",
+        "rule_violated": "QA-04",
+        "reason": "Profile-view ear hallucination breaking 360-degree turnaround silhouette"
+      }
+    ]
+  }
+}

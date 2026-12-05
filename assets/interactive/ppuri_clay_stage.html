@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ppuri — Fondo Interactivo de Arcilla</title>
+  <style>
+    /* ==========================================================================
+       Ppuri Clay Palette & Design Tokens
+       Sampled directly from the sculpted matte clay reference character.
+       Drop `.ppuri-bg` into any site as a fixed full-viewport background layer.
+       ========================================================================== */
+    :root {
+      /* Clay Dome Surface (Top-lit studio softbox lighting) */
+      --clay-highlight: #AE876A;
+      --clay-upper: #986E50;
+      --clay-mid: #825638;
+      --clay-base: #6E4225;
+      --clay-deep: #5A331B;
+      --clay-bounce: #664531;
+
+      /* Sprouts (Soft pastel sage-mint clay) */
+      --sprout-dark: #559250;
+      --sprout-mid: #76B671;
+      --sprout-light: #9ECD98;
+      --sprout-tip: #BEDBB8;
+
+      /* Eyes (Protruding 3D matte-porcelain spheres) */
+      --sclera-top: #FFFFFF;
+      --sclera-mid: #F2EFEA;
+      --sclera-edge: #C5BEB6;
+      --pupil-core: #161413;
+      --socket-shadow: rgba(42, 20, 8, 0.34);
+
+      /* Mouth, Tooth & Tongue (Recessed clay cavity) */
+      --mouth-roof: #1E0F05;
+      --mouth-core: #2B1609;
+      --mouth-back: #452411;
+      --lip-highlight: rgba(205, 158, 120, 0.24);
+      --tooth-top: #D9D3CC;
+      --tooth-mid: #F3F0EB;
+      --tooth-tip: #E4DFD8;
+      --tongue-light: #DA8877;
+      --tongue-mid: #B35F50;
+      --tongue-deep: #7E3B2F;
+
+      /* Responsive stage scale (updated smoothly by JS + CSS fallbacks) */
+      --stage-scale: 1;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--clay-base);
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='12' r='8.5' fill='%23FFFFFF' fill-opacity='0.28'/%3E%3Cpath d='M7.5 10 A5.5 5.5 0 0 1 13.5 6.5' stroke='%23FFFFFF' stroke-width='1.8' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='9' cy='15' r='1.1' fill='%23FFFFFF'/%3E%3Cpath d='M18.2 18.2 L20.8 20.8' stroke='%23F3EDE8' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M21 21 L27.5 27.5' stroke='%23E84C3D' stroke-width='5.2' stroke-linecap='round'/%3E%3Cpath d='M21.4 20.6 L27.4 26.6' stroke='%23FF7668' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='8.5' fill='none' stroke='%23E84C3D' stroke-width='3.4'/%3E%3Ccircle cx='12' cy='12' r='9.8' fill='none' stroke='%23B82F22' stroke-width='0.9'/%3E%3C/svg%3E") 12 12, grab;
+    }
+
+    html:active, body:active {
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Ccircle cx='12' cy='12' r='8.8' fill='%23FFD166' fill-opacity='0.26'/%3E%3Cpath d='M7.2 9.8 A5.8 5.8 0 0 1 14 6.2' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='8.8' cy='15' r='1.2' fill='%23FFFFFF'/%3E%3Cpath d='M18.2 18.2 L20.8 20.8' stroke='%23F3EDE8' stroke-width='3.6' stroke-linecap='round'/%3E%3Cpath d='M21 21 L27.5 27.5' stroke='%23FF4536' stroke-width='5.4' stroke-linecap='round'/%3E%3Cpath d='M21.4 20.6 L27.4 26.6' stroke='%23FF8B7E' stroke-width='1.7' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='12' r='8.8' fill='none' stroke='%23FF4536' stroke-width='3.6'/%3E%3Ccircle cx='12' cy='12' r='10.2' fill='none' stroke='%23B82F22' stroke-width='0.9'/%3E%3C/svg%3E") 12 12, grabbing;
+    }
+
+    /* ==========================================================================
+       Full-Viewport Layered Clay Background
+       ========================================================================== */
+    .ppuri-bg {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background:
+        radial-gradient(
+          ellipse 95% 95% at 50% 50%,
+          transparent 58%,
+          rgba(36, 17, 6, 0.26) 100%
+        ),
+        linear-gradient(
+          to top,
+          rgba(154, 114, 86, 0.14) 0%,
+          transparent 26%
+        ),
+        radial-gradient(
+          ellipse 115% 82% at 50% 16%,
+          var(--clay-highlight) 0%,
+          var(--clay-upper) 24%,
+          var(--clay-mid) 50%,
+          var(--clay-base) 74%,
+          var(--clay-deep) 92%,
+          #502C16 100%
+        );
+    }
+
+    /* Soft interactive studio specular sheen gliding over the clay dome */
+    .ppuri-sheen {
+      position: absolute;
+      inset: -14%;
+      pointer-events: none;
+      background: radial-gradient(
+        ellipse 58% 48% at 50% 34%,
+        rgba(244, 212, 184, 0.34) 0%,
+        rgba(196, 152, 118, 0.14) 44%,
+        transparent 74%
+      );
+      mix-blend-mode: soft-light;
+      opacity: 0.38;
+      transform: translate3d(0, 0, 0);
+      will-change: transform;
+    }
+
+    /* Resolution-independent procedural SVG clay texture layers */
+    .ppuri-clay-texture {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .ppuri-clay-texture--macro {
+      opacity: 0.055;
+      mix-blend-mode: soft-light;
+    }
+
+    .ppuri-clay-texture--micro {
+      opacity: 0.04;
+      mix-blend-mode: overlay;
+    }
+
+    /* ==========================================================================
+       Centered Face & Sprouts Stage
+       ========================================================================== */
+    .ppuri-stage {
+      position: relative;
+      width: 340px;
+      height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: scale(var(--stage-scale));
+      transform-origin: center center;
+      pointer-events: none;
+      will-change: transform;
+    }
+
+    @media (max-width: 520px), (max-height: 540px) {
+      :root {
+        --stage-scale: 0.78;
+      }
+    }
+
+    @media (min-width: 1200px) and (min-height: 760px) {
+      :root {
+        --stage-scale: 1.18;
+      }
+    }
+
+    .ppuri-face {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    /* ==========================================================================
+       Particles Layer (Centered in Face Stage)
+       ========================================================================== */
+    .ppuri-particles {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 0;
+      height: 0;
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    .ppuri-particle {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 26px;
+      height: 26px;
+      margin-left: -13px;
+      margin-top: -13px;
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    /* ==========================================================================
+       Three Sculpted Clay Sprouts
+       ========================================================================== */
+    .ppuri-sprouts {
+      width: 210px;
+      height: 146px;
+      margin-bottom: 24px;
+      overflow: visible;
+      will-change: transform;
+      filter: drop-shadow(0 5px 6px rgba(40, 19, 7, 0.22));
+    }
+
+    .ppuri-sprout-blade {
+      will-change: transform;
+    }
+
+    /* ==========================================================================
+       Protruding 3D Matte-Porcelain Eyes
+       ========================================================================== */
+    .ppuri-eyes {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 32px;
+      margin-top: 2px;
+      will-change: transform;
+      z-index: 2;
+    }
+
+    .ppuri-eye {
+      position: relative;
+      width: 68px;
+      height: 64px;
+      border-radius: 50%;
+    }
+
+    /* Soft clay eye-socket recession + subtle upper brow cushion */
+    .ppuri-eye::before {
+      content: "";
+      position: absolute;
+      inset: -5px -6px -7px -6px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 50% 58%,
+        var(--socket-shadow) 0%,
+        rgba(42, 20, 8, 0.16) 58%,
+        transparent 78%
+      );
+      pointer-events: none;
+    }
+
+    .ppuri-eye::after {
+      content: "";
+      position: absolute;
+      left: 6px;
+      right: 6px;
+      top: -6px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(
+        ellipse at 50% 60%,
+        rgba(202, 160, 128, 0.2) 0%,
+        transparent 75%
+      );
+      pointer-events: none;
+    }
+
+    /* Spherical eyeball container with smooth blink clip */
+    .ppuri-eye-sphere {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      overflow: hidden;
+      background: radial-gradient(
+        circle at 34% 28%,
+        var(--sclera-top) 0%,
+        var(--sclera-mid) 52%,
+        #DCD6CE 82%,
+        var(--sclera-edge) 100%
+      );
+      box-shadow:
+        0 5px 10px rgba(34, 15, 5, 0.34),
+        0 2px 3px rgba(34, 15, 5, 0.24),
+        inset 0 -7px 11px rgba(108, 92, 82, 0.28),
+        inset 3px 4px 8px rgba(255, 255, 255, 0.65);
+      transform-origin: center 54%;
+      will-change: transform;
+    }
+
+    /* Clay-toned upper eyelid for natural tactile blinks */
+    .ppuri-eyelid {
+      position: absolute;
+      inset: -4% -4% 0 -4%;
+      background: linear-gradient(
+        to bottom,
+        var(--clay-upper) 0%,
+        var(--clay-mid) 78%,
+        #6E4428 100%
+      );
+      border-bottom: 2px solid rgba(46, 22, 9, 0.32);
+      border-radius: 0 0 46% 46% / 0 0 22% 22%;
+      transform: translate3d(0, -106%, 0);
+      will-change: transform;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Expressive glossy dark pupil bead with dual catchlights */
+    .ppuri-pupil {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 34px;
+      height: 34px;
+      margin-left: -17px;
+      margin-top: -17px;
+      border-radius: 50%;
+      background: radial-gradient(
+        circle at 38% 36%,
+        #322D2A 0%,
+        #1D1A18 42%,
+        var(--pupil-core) 80%,
+        #0B0908 100%
+      );
+      box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.28),
+        inset 0 -2px 4px rgba(0, 0, 0, 0.5);
+      will-change: transform;
+      z-index: 2;
+    }
+
+    /* Primary soft studio window catchlight */
+    .ppuri-pupil::before {
+      content: "";
+      position: absolute;
+      left: 6px;
+      top: 5px;
+      width: 9.5px;
+      height: 7px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+      transform: rotate(-20deg);
+    }
+
+    /* Subtle secondary rim reflection */
+    .ppuri-pupil::after {
+      content: "";
+      position: absolute;
+      right: 6.5px;
+      bottom: 6px;
+      width: 3.6px;
+      height: 3.6px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.44);
+    }
+
+    /* ==========================================================================
+       Recessed Clay Mouth, Tooth & Tongue
+       ========================================================================== */
+    .ppuri-mouth-wrap {
+      position: relative;
+      width: 156px;
+      height: 80px;
+      margin-top: 12px;
+      will-change: transform;
+      z-index: 2;
+    }
+
+    .ppuri-mouth-svg {
+      width: 100%;
+      height: 100%;
+      overflow: visible;
+      display: block;
+    }
+
+    /* Accessibility: soften amplitude when reduced-motion is preferred */
+    @media (prefers-reduced-motion: reduce) {
+      .ppuri-sheen {
+        opacity: 0.28;
+      }
+    }
+
+    /* Compact Bottom Audio Play Pill */
+    .ppuri-audio-dock {
+      position: absolute;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 5px 13px 5px 6px;
+      border-radius: 9999px;
+      background: rgba(255, 253, 247, 0.92);
+      border: 2px solid #EBDCCB;
+      box-shadow: 0 8px 20px -6px rgba(34, 15, 5, 0.45), 0 3px 0 0 #D8C2AA;
+      backdrop-filter: blur(8px);
+      pointer-events: auto;
+      user-select: none;
+    }
+
+    .ppuri-play-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      border: none;
+      background: #6BBF59;
+      color: #13280F;
+      box-shadow: 0 2px 0 0 #4B943C;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+      flex-shrink: 0;
+    }
+
+    .ppuri-play-btn:hover {
+      background: #5EB44C;
+      transform: scale(1.07);
+    }
+
+    .ppuri-play-btn:active {
+      transform: translateY(1px) scale(0.98);
+    }
+
+    .ppuri-audio-label {
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      font-size: 12px;
+      font-weight: 800;
+      color: #3E2414;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+
+    .ppuri-speak-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      background: #C4B4A2;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .ppuri-audio-dock.is-speaking .ppuri-speak-dot {
+      background: #6BBF59;
+      box-shadow: 0 0 0 3px rgba(107, 191, 89, 0.28);
+      animation: speakPulse 0.7s ease-in-out infinite alternate;
+    }
+
+    @keyframes speakPulse {
+      0% { transform: scale(0.9); }
+      100% { transform: scale(1.25); }
+    }
+  </style>
+</head>
+<body>
+  <div class="ppuri-bg" id="ppuriBg" aria-hidden="true">
+    <!-- Subtle interactive clay light sheen -->
+    <div class="ppuri-sheen" id="ppuriSheen"></div>
+
+    <!-- Procedural SVG filters for realistic non-tiling polymer clay texture -->
+    <svg class="ppuri-clay-texture ppuri-clay-texture--macro" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <defs>
+        <filter id="clayMacroFilter" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="17" result="macroNoise" />
+          <feColorMatrix type="saturate" values="0" in="macroNoise" result="grayMacro" />
+          <feComponentTransfer in="grayMacro">
+            <feFuncR type="linear" slope="1.35" intercept="-0.18" />
+            <feFuncG type="linear" slope="1.35" intercept="-0.18" />
+            <feFuncB type="linear" slope="1.35" intercept="-0.18" />
+          </feComponentTransfer>
+        </filter>
+      </defs>
+      <rect width="100%" height="100%" filter="url(#clayMacroFilter)" />
+    </svg>
+
+    <svg class="ppuri-clay-texture ppuri-clay-texture--micro" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+      <defs>
+        <filter id="clayMicroFilter" x="0%" y="0%" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="2" seed="9" result="microNoise" />
+          <feColorMatrix type="saturate" values="0" in="microNoise" />
+        </filter>
+      </defs>
+      <rect width="100%" height="100%" filter="url(#clayMicroFilter)" />
+    </svg>
+
+    <!-- Centered Face & Sprouts Composition -->
+    <div class="ppuri-stage" id="ppuriStage">
+      <div class="ppuri-particles" id="ppuriParticles"></div>
+
+      <div class="ppuri-face" id="ppuriFace">
+        <!-- Three Pastel Sage-Mint Clay Sprouts -->
+        <svg class="ppuri-sprouts" id="ppuriSprouts" viewBox="-110 -145 220 165" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="sproutLeftGrad" x1="0.7" y1="1" x2="0.1" y2="0">
+              <stop offset="0%" stop-color="#559250" />
+              <stop offset="48%" stop-color="#76B671" />
+              <stop offset="86%" stop-color="#9ECD98" />
+              <stop offset="100%" stop-color="#BEDBB8" />
+            </linearGradient>
+
+            <linearGradient id="sproutCenterGrad" x1="0.4" y1="1" x2="0.6" y2="0">
+              <stop offset="0%" stop-color="#4F8C4A" />
+              <stop offset="52%" stop-color="#72B26D" />
+              <stop offset="90%" stop-color="#9BCA95" />
+              <stop offset="100%" stop-color="#B9D8B3" />
+            </linearGradient>
+
+            <linearGradient id="sproutRightGrad" x1="0.2" y1="1" x2="0.85" y2="0">
+              <stop offset="0%" stop-color="#559250" />
+              <stop offset="45%" stop-color="#78B873" />
+              <stop offset="84%" stop-color="#A1D09B" />
+              <stop offset="100%" stop-color="#C4E0BE" />
+            </linearGradient>
+
+            <radialGradient id="crownDimpleShadow" cx="50%" cy="55%" r="50%">
+              <stop offset="0%" stop-color="rgba(36, 17, 6, 0.42)" />
+              <stop offset="55%" stop-color="rgba(46, 23, 10, 0.20)" />
+              <stop offset="100%" stop-color="rgba(46, 23, 10, 0)" />
+            </radialGradient>
+          </defs>
+
+          <!-- Sculpted clay forehead cast shadow & crown socket dimple -->
+          <ellipse cx="0" cy="4" rx="44" ry="12" fill="url(#crownDimpleShadow)" />
+          <path d="M -25 2 C -14 8, 14 8, 25 2" fill="none" stroke="rgba(218, 174, 138, 0.16)" stroke-width="2.2" stroke-linecap="round" />
+
+          <!-- Center shorter upright blade (nestled slightly behind left/right) -->
+          <g class="ppuri-sprout-blade" id="sproutCenter">
+            <path
+              d="M -11 2 C -13 -28, -9 -64, -1 -80 C 3 -87, 10 -86, 12 -78 C 16 -56, 16 -24, 11 2 Z"
+              fill="url(#sproutCenterGrad)"
+            />
+            <path
+              d="M -4 -14 C -5 -40, -2 -62, 3 -74"
+              fill="none"
+              stroke="rgba(214, 236, 209, 0.34)"
+              stroke-width="2.6"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Left sweeping plump clay blade -->
+          <g class="ppuri-sprout-blade" id="sproutLeft">
+            <path
+              d="M -13 3 C -22 -28, -42 -64, -68 -86 C -75 -92, -68 -100, -59 -95 C -33 -78, -9 -42, 4 1 Z"
+              fill="url(#sproutLeftGrad)"
+            />
+            <path
+              d="M -10 -12 C -21 -38, -39 -66, -59 -85"
+              fill="none"
+              stroke="rgba(220, 240, 215, 0.34)"
+              stroke-width="2.8"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Right tall sweeping plump clay blade -->
+          <g class="ppuri-sprout-blade" id="sproutRight">
+            <path
+              d="M -3 2 C 11 -36, 36 -82, 72 -114 C 81 -121, 88 -113, 81 -104 C 54 -71, 29 -28, 14 4 Z"
+              fill="url(#sproutRightGrad)"
+            />
+            <path
+              d="M 5 -12 C 20 -46, 44 -82, 71 -107"
+              fill="none"
+              stroke="rgba(224, 242, 220, 0.38)"
+              stroke-width="3"
+              stroke-linecap="round"
+            />
+          </g>
+
+          <!-- Soft clay overlap shadow right at the sprout base -->
+          <ellipse cx="0" cy="3" rx="22" ry="5.5" fill="rgba(44, 22, 9, 0.24)" />
+        </svg>
+
+        <!-- Expressive 3D Eyes -->
+        <div class="ppuri-eyes" id="ppuriEyes">
+          <div class="ppuri-eye" id="eyeLeftWrap">
+            <div class="ppuri-eye-sphere" id="eyeLeftSphere">
+              <div class="ppuri-pupil" id="pupilLeft"></div>
+              <div class="ppuri-eyelid" id="lidLeft"></div>
+            </div>
+          </div>
+
+          <div class="ppuri-eye" id="eyeRightWrap">
+            <div class="ppuri-eye-sphere" id="eyeRightSphere">
+              <div class="ppuri-pupil" id="pupilRight"></div>
+              <div class="ppuri-eyelid" id="lidRight"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recessed Clay Smile, Single Upper Tooth & Terracotta Tongue -->
+        <div class="ppuri-mouth-wrap" id="ppuriMouthWrap">
+          <svg class="ppuri-mouth-svg" viewBox="-8 -8 172 124" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="mouthCavityGrad" x1="0.5" y1="0" x2="0.5" y2="1">
+                <stop offset="0%" stop-color="#1A0D04" />
+                <stop offset="48%" stop-color="#2B1609" />
+                <stop offset="100%" stop-color="#452411" />
+              </linearGradient>
+
+              <linearGradient id="toothGrad" x1="0.3" y1="0" x2="0.5" y2="1">
+                <stop offset="0%" stop-color="#D7D0C8" />
+                <stop offset="35%" stop-color="#F3F0EB" />
+                <stop offset="100%" stop-color="#E4DFD8" />
+              </linearGradient>
+
+              <radialGradient id="tongueGrad" cx="50%" cy="28%" r="65%">
+                <stop offset="0%" stop-color="#DA8877" />
+                <stop offset="56%" stop-color="#B35F50" />
+                <stop offset="100%" stop-color="#7E3B2F" />
+              </radialGradient>
+
+              <clipPath id="mouthCavityClip">
+                <path id="mouthClipPath" d="M 6 10 C 48 2, 108 2, 150 10 C 154 11, 154 17, 151 22 C 136 62, 110 74, 78 74 C 46 74, 20 62, 5 22 C 2 17, 2 11, 6 10 Z" />
+              </clipPath>
+            </defs>
+
+            <!-- Subtle lower-lip clay bevel catching overhead light -->
+            <path
+              id="mouthBevelPath"
+              d="M 5 23 C 20 65, 46 77, 78 77 C 110 77, 136 65, 151 23"
+              fill="none"
+              stroke="rgba(205, 158, 120, 0.24)"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+
+            <!-- Recessed clay mouth cavity -->
+            <path
+              id="mouthCavityPath"
+              d="M 6 10 C 48 2, 108 2, 150 10 C 154 11, 154 17, 151 22 C 136 62, 110 74, 78 74 C 46 74, 20 62, 5 22 C 2 17, 2 11, 6 10 Z"
+              fill="url(#mouthCavityGrad)"
+            />
+
+            <g clip-path="url(#mouthCavityClip)">
+              <!-- Soft inner shadow cast by the upper clay lip -->
+              <path
+                d="M 0 3 C 46 -4, 110 -4, 156 3 L 156 19 C 110 11, 46 11, 0 19 Z"
+                fill="rgba(18, 8, 2, 0.56)"
+              />
+
+              <!-- Terracotta-coral clay tongue nestled at the lower curve -->
+              <g id="mouthTongueGroup">
+                <ellipse cx="79" cy="67" rx="43" ry="20" fill="url(#tongueGrad)" />
+                <ellipse cx="79" cy="59" rx="26" ry="6.5" fill="rgba(232, 165, 148, 0.22)" />
+                <path
+                  d="M 79 52 Q 79 62, 79 71"
+                  fill="none"
+                  stroke="rgba(108, 42, 32, 0.26)"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                />
+              </g>
+
+              <!-- Iconic single rounded-square upper tooth slightly right of center -->
+              <g id="mouthToothGroup">
+                <rect
+                  x="94"
+                  y="2"
+                  width="24"
+                  height="23"
+                  rx="5.5"
+                  ry="5.5"
+                  fill="url(#toothGrad)"
+                />
+                <rect
+                  x="94"
+                  y="2"
+                  width="24"
+                  height="23"
+                  rx="5.5"
+                  ry="5.5"
+                  fill="none"
+                  stroke="rgba(38, 18, 7, 0.22)"
+                  stroke-width="1.1"
+                />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- Compact Bottom Play Control for 뿌리의 모험 -->
+    <div class="ppuri-audio-dock" id="ppuriAudioDock" aria-label="Audio player for 뿌리의 모험">
+      <button type="button" class="ppuri-play-btn" id="ppuriPlayBtn" aria-label="Play or pause 뿌리의 모험">
+        <svg id="ppuriIconPlay" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px;"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+        <svg id="ppuriIconPause" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="display:none;"><rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/></svg>
+      </button>
+      <span class="ppuri-audio-label" id="ppuriAudioLabel">뿌리의 모험</span>
+      <span class="ppuri-speak-dot" aria-hidden="true"></span>
+      <audio id="ppuriAdventureAudio" preload="metadata" src="../audio/ppuri_adventure.mp3"></audio>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const root = document.documentElement;
+      const sheenEl = document.getElementById('ppuriSheen');
+      const faceEl = document.getElementById('ppuriFace');
+      const sproutsEl = document.getElementById('ppuriSprouts');
+      const sproutLeftEl = document.getElementById('sproutLeft');
+      const sproutCenterEl = document.getElementById('sproutCenter');
+      const sproutRightEl = document.getElementById('sproutRight');
+      const eyesEl = document.getElementById('ppuriEyes');
+      const eyeLeftSphereEl = document.getElementById('eyeLeftSphere');
+      const eyeRightSphereEl = document.getElementById('eyeRightSphere');
+      const pupilLeftEl = document.getElementById('pupilLeft');
+      const pupilRightEl = document.getElementById('pupilRight');
+      const lidLeftEl = document.getElementById('lidLeft');
+      const lidRightEl = document.getElementById('lidRight');
+      const mouthWrapEl = document.getElementById('ppuriMouthWrap');
+      const mouthClipPathEl = document.getElementById('mouthClipPath');
+      const mouthCavityPathEl = document.getElementById('mouthCavityPath');
+      const mouthBevelPathEl = document.getElementById('mouthBevelPath');
+      const mouthTongueGroupEl = document.getElementById('mouthTongueGroup');
+      const particlesEl = document.getElementById('ppuriParticles');
+      const audioDockEl = document.getElementById('ppuriAudioDock');
+      const playBtnEl = document.getElementById('ppuriPlayBtn');
+      const iconPlayEl = document.getElementById('ppuriIconPlay');
+      const iconPauseEl = document.getElementById('ppuriIconPause');
+      const adventureAudioEl = document.getElementById('ppuriAdventureAudio');
+      const audioLabelEl = document.getElementById('ppuriAudioLabel');
+
+      const STAGE_LABELS = {
+        en: "Ppuri's Adventure",
+        es: "La Aventura de Ppuri",
+        kr: "뿌리의 모험"
+      };
+
+      function applyStageLocale(lang) {
+        const key = STAGE_LABELS[lang] ? lang : 'kr';
+        const title = STAGE_LABELS[key];
+        if (audioLabelEl) audioLabelEl.textContent = title;
+        if (playBtnEl) playBtnEl.setAttribute('aria-label', 'Play or pause ' + title);
+      }
+
+      try {
+        applyStageLocale(localStorage.getItem('ppuri_dna_locale_v2') || 'kr');
+      } catch (e) {
+        applyStageLocale('kr');
+      }
+
+      // Web Audio real-time mouth lip-sync state
+      let audioCtx = null;
+      let analyserNode = null;
+      let freqData = null;
+      let timeData = null;
+      let isSpeaking = false;
+
+      function syncAudioUi(playing) {
+        isSpeaking = playing;
+        if (audioDockEl) audioDockEl.classList.toggle('is-speaking', playing);
+        if (iconPlayEl) iconPlayEl.style.display = playing ? 'none' : 'block';
+        if (iconPauseEl) iconPauseEl.style.display = playing ? 'block' : 'none';
+      }
+
+      function ensureAudioAnalyser() {
+        if (analyserNode || !adventureAudioEl) return;
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        try {
+          audioCtx = new Ctx();
+          const source = audioCtx.createMediaElementSource(adventureAudioEl);
+          analyserNode = audioCtx.createAnalyser();
+          analyserNode.fftSize = 256;
+          analyserNode.smoothingTimeConstant = 0.45;
+          source.connect(analyserNode);
+          analyserNode.connect(audioCtx.destination);
+          freqData = new Uint8Array(analyserNode.frequencyBinCount);
+          timeData = new Uint8Array(analyserNode.fftSize);
+        } catch (err) {
+          analyserNode = null;
+        }
+      }
+
+      function sampleVocalEnergy(t) {
+        if (!isSpeaking) return 0;
+        let energy = 0;
+        if (analyserNode && freqData && timeData) {
+          analyserNode.getByteFrequencyData(freqData);
+          analyserNode.getByteTimeDomainData(timeData);
+          let bandSum = 0;
+          const startBin = 2;
+          const endBin = Math.min(26, freqData.length);
+          for (let i = startBin; i < endBin; i++) bandSum += freqData[i];
+          const bandAvg = bandSum / Math.max(1, endBin - startBin) / 255;
+
+          let rmsSum = 0;
+          for (let i = 0; i < timeData.length; i++) {
+            const v = (timeData[i] - 128) / 128;
+            rmsSum += v * v;
+          }
+          const rms = Math.sqrt(rmsSum / timeData.length);
+          energy = Math.min(1, bandAvg * 1.45 + rms * 2.2);
+        }
+        // Fallback lively talking cadence if analyser yields flat zero
+        if (energy < 0.015) {
+          const syll = Math.max(0, Math.sin(t * 14.5) * 0.55 + Math.sin(t * 9.3 + 1.2) * 0.45);
+          const phraseGate = Math.sin(t * 2.6) > -0.68 ? 1 : 0.15;
+          energy = Math.min(1, (0.22 + syll * 0.68) * phraseGate);
+        }
+        return energy;
+      }
+
+      if (audioDockEl) {
+        audioDockEl.addEventListener('mousedown', (e) => e.stopPropagation());
+        audioDockEl.addEventListener('touchstart', (e) => e.stopPropagation(), { passive: true });
+      }
+
+      if (playBtnEl && adventureAudioEl) {
+        playBtnEl.addEventListener('click', () => {
+          ensureAudioAnalyser();
+          if (audioCtx && audioCtx.state === 'suspended') {
+            audioCtx.resume().catch(() => {});
+          }
+          if (adventureAudioEl.paused) {
+            adventureAudioEl.play().catch(() => {});
+          } else {
+            adventureAudioEl.pause();
+          }
+        });
+
+        adventureAudioEl.addEventListener('play', () => {
+          syncAudioUi(true);
+          if (window.parent && window.parent !== window) {
+            window.parent.postMessage({ type: 'ppuri-stage-play' }, '*');
+          }
+        });
+        adventureAudioEl.addEventListener('pause', () => syncAudioUi(false));
+        adventureAudioEl.addEventListener('ended', () => syncAudioUi(false));
+      }
+
+      window.addEventListener('message', (e) => {
+        if (!e.data) return;
+        if (e.data.type === 'ppuri-stage-pause' && adventureAudioEl && !adventureAudioEl.paused) {
+          adventureAudioEl.pause();
+        } else if (e.data.type === 'ppuri-locale') {
+          applyStageLocale(e.data.lang);
+        }
+      });
+
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let prefersReducedMotion = reducedMotionQuery.matches;
+      if (reducedMotionQuery.addEventListener) {
+        reducedMotionQuery.addEventListener('change', (e) => {
+          prefersReducedMotion = e.matches;
+        });
+      }
+
+      // Responsive stage scaling across desktop, laptop, and mobile
+      let viewW = window.innerWidth;
+      let viewH = window.innerHeight;
+      let stageScale = 1;
+
+      function updateStageScale() {
+        viewW = Math.max(1, window.innerWidth);
+        viewH = Math.max(1, window.innerHeight);
+        stageScale = Math.max(0.68, Math.min(1.45, Math.min(viewW / 460, viewH / 520)));
+        root.style.setProperty('--stage-scale', stageScale.toFixed(3));
+      }
+
+      updateStageScale();
+      window.addEventListener('resize', updateStageScale, { passive: true });
+
+      // Pointer, velocity, lateral turn, and tactile state
+      const pointer = {
+        targetX: 0,
+        targetY: 0,
+        x: 0,
+        y: 0,
+        velX: 0,
+        velY: 0,
+        clientX: viewW * 0.5,
+        clientY: viewH * 0.5,
+        active: false,
+        pulse: 0,
+        dragging: false,
+        lastClientX: 0,
+        dragYaw: 0,
+        yawVel: 0,
+        sproutImpulse: 0,
+        petLevel: 0
+      };
+
+      // Quick, crisp natural blink scheduler so eyes stay wide and expressive
+      const blinkState = {
+        nextBlinkAt: performance.now() + 2800,
+        startedAt: -1,
+        durationMs: 105,
+        pendingDouble: false
+      };
+
+      function updatePointer(clientX, clientY) {
+        pointer.clientX = clientX;
+        pointer.clientY = clientY;
+        const nextX = Math.max(-1, Math.min(1, (clientX / viewW - 0.5) * 2));
+        const nextY = Math.max(-1, Math.min(1, (clientY / viewH - 0.5) * 2));
+        pointer.velX = nextX - pointer.targetX;
+        pointer.velY = nextY - pointer.targetY;
+        pointer.targetX = nextX;
+        pointer.targetY = nextY;
+        pointer.active = true;
+
+        // Gentle proximity & sprout brush detection
+        const relX = (clientX - viewW * 0.5) / stageScale;
+        const relY = (clientY - viewH * 0.5) / stageScale;
+        if (Math.hypot(relX, relY + 125) < 95 && Math.abs(pointer.velX) > 0.012) {
+          pointer.sproutImpulse = Math.max(-1.6, Math.min(1.6, pointer.sproutImpulse + pointer.velX * 5));
+        }
+        if (Math.hypot(relX, relY - 12) < 125) {
+          pointer.petLevel = Math.min(1, pointer.petLevel + Math.hypot(pointer.velX, pointer.velY) * 1.4);
+        }
+      }
+
+      // Subtle floating sparkles on click/tap
+      function spawnParticles(nowMs) {
+        if (prefersReducedMotion) return;
+        const count = 6;
+        const colors = ['#9ECD98', '#E5B273', '#DA8877'];
+
+        for (let i = 0; i < count; i++) {
+          const angle = -Math.PI * 0.85 + (i / (count - 1)) * (Math.PI * 0.7);
+          const speed = 1.5 + (i % 3) * 0.55;
+          const vx = Math.cos(angle) * speed + Math.sin(nowMs * 0.01 + i) * 0.35;
+          const vy = -1.7 - (i % 3) * 0.45;
+          const startX = Math.cos(angle) * 34;
+          const startY = -140 + Math.sin(angle) * 20;
+          const color = colors[i % colors.length];
+
+          const el = document.createElement('div');
+          el.className = 'ppuri-particle';
+          el.innerHTML =
+            '<svg viewBox="0 0 24 24" width="20" height="20" xmlns="http://www.w3.org/2000/svg">' +
+            '<g stroke="' + color + '" stroke-width="2.4" stroke-linecap="round">' +
+            '<line x1="12" y1="3" x2="12" y2="7" />' +
+            '<line x1="12" y1="17" x2="12" y2="21" />' +
+            '<line x1="3" y1="12" x2="7" y2="12" />' +
+            '<line x1="17" y1="12" x2="21" y2="12" />' +
+            '</g></svg>';
+
+          particlesEl.appendChild(el);
+
+          const startT = performance.now();
+          const lifeMs = 950 + (i % 3) * 150;
+          const rotDir = i % 2 === 0 ? 1 : -1;
+
+          (function stepParticle(ts) {
+            const p = (ts - startT) / lifeMs;
+            if (p >= 1) {
+              if (el.parentNode) el.parentNode.removeChild(el);
+              return;
+            }
+            const frames = p * 50;
+            const px = startX + vx * frames;
+            const py = startY + vy * frames - 0.018 * frames * frames;
+            const rot = rotDir * p * 32;
+            const sc = (1 - p * 0.35) * Math.min(1, p * 6);
+            el.style.opacity = String((1 - p) * (1 - p * 0.25));
+            el.style.transform =
+              'translate3d(' + px.toFixed(1) + 'px, ' + py.toFixed(1) + 'px, 0) ' +
+              'rotate(' + rot.toFixed(1) + 'deg) scale(' + sc.toFixed(3) + ')';
+            requestAnimationFrame(stepParticle);
+          })(startT);
+        }
+      }
+
+      // Mouse, touch, and keyboard interaction
+      window.addEventListener('mousemove', (e) => {
+        if (pointer.dragging) {
+          const dx = e.clientX - pointer.lastClientX;
+          pointer.lastClientX = e.clientX;
+          pointer.yawVel = dx * 0.012;
+          pointer.dragYaw = Math.max(-1.15, Math.min(1.15, pointer.dragYaw + dx * 0.012));
+        }
+        updatePointer(e.clientX, e.clientY);
+      }, { passive: true });
+
+      window.addEventListener('mousedown', (e) => {
+        pointer.dragging = true;
+        pointer.lastClientX = e.clientX;
+        pointer.pulse = 0.95;
+        pointer.sproutImpulse = (pointer.x >= 0 ? 1 : -1) * 1.1;
+        spawnParticles(performance.now());
+      });
+
+      window.addEventListener('mouseup', () => {
+        pointer.dragging = false;
+      });
+
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          const touch = e.touches[0];
+          pointer.dragging = true;
+          pointer.lastClientX = touch.clientX;
+          updatePointer(touch.clientX, touch.clientY);
+          pointer.pulse = 0.95;
+          spawnParticles(performance.now());
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          const touch = e.touches[0];
+          if (pointer.dragging) {
+            const dx = touch.clientX - pointer.lastClientX;
+            pointer.lastClientX = touch.clientX;
+            pointer.yawVel = dx * 0.012;
+            pointer.dragYaw = Math.max(-1.15, Math.min(1.15, pointer.dragYaw + dx * 0.012));
+          }
+          updatePointer(touch.clientX, touch.clientY);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchend', () => {
+        pointer.dragging = false;
+      }, { passive: true });
+
+      window.addEventListener('mouseleave', () => {
+        pointer.targetX = 0;
+        pointer.targetY = 0;
+        pointer.active = false;
+        pointer.dragging = false;
+      });
+
+      // Compute circularly clamped pupil offset with lateral head-turn contribution
+      function computePupilOffset(side, targetX, targetY, lateralTurn) {
+        const cx = viewW * 0.5 + side * 50 * stageScale;
+        const cy = viewH * 0.5 + 14 * stageScale;
+
+        let dx = pointer.active ? (pointer.clientX - cx) / (viewW * 0.36) : targetX;
+        let dy = pointer.active ? (pointer.clientY - cy) / (viewH * 0.38) : targetY;
+
+        dx += lateralTurn * 0.48;
+
+        const maxTravel = 14.5;
+        const mag = Math.hypot(dx, dy);
+        const clampedMag = Math.min(1, mag);
+        const normX = mag > 0.0001 ? (dx / mag) * clampedMag : 0;
+        const normY = mag > 0.0001 ? (dy / mag) * clampedMag : 0;
+
+        return {
+          px: normX * maxTravel,
+          py: normY * (maxTravel * 0.92)
+        };
+      }
+
+      // Smoothly update recessed mouth path & tongue (supports wide closing & talking up/down)
+      function updateMouthShape(mouthOpenDelta) {
+        const bottomY = Math.max(24, Math.min(102, 74 + mouthOpenDelta));
+        const controlY = Math.max(19, Math.min(88, 62 + mouthOpenDelta * 0.92));
+        const topArchY = mouthOpenDelta < 0 ? 10 - mouthOpenDelta * 0.12 : 10;
+        const d =
+          'M 6 10 C 48 ' + topArchY.toFixed(1) + ', 108 ' + topArchY.toFixed(1) + ', 150 10 ' +
+          'C 154 11, 154 17, 151 22 ' +
+          'C 136 ' + controlY.toFixed(1) + ', 110 ' + bottomY.toFixed(1) + ', 78 ' + bottomY.toFixed(1) + ' ' +
+          'C 46 ' + bottomY.toFixed(1) + ', 20 ' + controlY.toFixed(1) + ', 5 22 ' +
+          'C 2 17, 2 11, 6 10 Z';
+
+        mouthClipPathEl.setAttribute('d', d);
+        mouthCavityPathEl.setAttribute('d', d);
+        mouthBevelPathEl.setAttribute(
+          'd',
+          'M 5 23 C 20 ' + (controlY + 3).toFixed(1) + ', 46 ' + (bottomY + 3).toFixed(1) + ', 78 ' + (bottomY + 3).toFixed(1) + ' ' +
+          'C 110 ' + (bottomY + 3).toFixed(1) + ', 136 ' + (controlY + 3).toFixed(1) + ', 151 23'
+        );
+
+        const tongueOffset = mouthOpenDelta * 0.72;
+        mouthTongueGroupEl.setAttribute('transform', 'translate(0, ' + tongueOffset.toFixed(1) + ')');
+      }
+
+      let smoothLeftPx = 0;
+      let smoothLeftPy = 0;
+      let smoothRightPx = 0;
+      let smoothRightPy = 0;
+      let smoothMouthDelta = 0;
+      let smoothVocalEnergy = 0;
+      let lastMouthDepth = -999;
+      let mouthCyclePhase = 0;
+
+      function render(nowMs) {
+        const t = nowMs * 0.001;
+        const rawEnergy = sampleVocalEnergy(t);
+        const atkRel = rawEnergy > smoothVocalEnergy ? 0.42 : 0.26;
+        smoothVocalEnergy += (rawEnergy - smoothVocalEnergy) * atkRel;
+
+        // Smooth pointer easing & rotational damping
+        pointer.x += (pointer.targetX - pointer.x) * 0.14;
+        pointer.y += (pointer.targetY - pointer.y) * 0.14;
+        pointer.velX *= 0.85;
+        pointer.velY *= 0.85;
+        pointer.pulse *= 0.90;
+        pointer.sproutImpulse *= 0.88;
+        pointer.petLevel *= 0.94;
+        pointer.yawVel *= 0.90;
+        pointer.dragYaw = (pointer.dragYaw + pointer.yawVel) * (pointer.dragging ? 1 : 0.94);
+
+        const lateralTurn = Math.max(-1.25, Math.min(1.25, pointer.x * 0.95 + pointer.dragYaw * 0.85));
+
+        // Quick, crisp natural blink cycle
+        let blinkAmount = 0;
+        if (blinkState.startedAt < 0 && nowMs >= blinkState.nextBlinkAt) {
+          blinkState.startedAt = nowMs;
+          blinkState.durationMs = 95 + Math.random() * 25;
+        }
+        if (blinkState.startedAt >= 0) {
+          const p = (nowMs - blinkState.startedAt) / blinkState.durationMs;
+          if (p >= 1) {
+            blinkState.startedAt = -1;
+            if (!blinkState.pendingDouble && Math.random() < 0.14) {
+              blinkState.pendingDouble = true;
+              blinkState.nextBlinkAt = nowMs + 95;
+            } else {
+              blinkState.pendingDouble = false;
+              blinkState.nextBlinkAt = nowMs + 3200 + Math.random() * 2600;
+            }
+          } else {
+            blinkAmount = Math.sin(p * Math.PI);
+          }
+        }
+
+        // Studio specular sheen glides across the clay dome as head turns
+        const sheenX = -lateralTurn * 9.5;
+        const sheenY = -pointer.y * 6.5;
+        sheenEl.style.transform = 'translate3d(' + sheenX.toFixed(2) + '%, ' + sheenY.toFixed(2) + '%, 0)';
+
+        // Expressive 3D lateral head turn & gentle breathing (+ lively talking bounce)
+        const motionAmp = prefersReducedMotion ? 0.25 : 1;
+        const talkBounce = isSpeaking ? (smoothVocalEnergy * -5.5 + Math.sin(t * 7.2) * 1.8) * motionAmp : 0;
+        const breath = Math.sin(t * 2.0) * 2.4 * motionAmp;
+        const hopY = pointer.pulse * -11 * motionAmp + talkBounce;
+
+        const tiltY = lateralTurn * 24 * motionAmp;
+        const tiltX = (-pointer.y * 13 + (isSpeaking ? smoothVocalEnergy * 4.5 : 0)) * motionAmp;
+        const headRoll = (lateralTurn * 5.2 + pointer.velX * 14) * motionAmp;
+        const shiftX = lateralTurn * 24 * motionAmp;
+        const shiftY = pointer.y * 12 * motionAmp + breath + hopY;
+
+        faceEl.style.transform =
+          'translate3d(' + shiftX.toFixed(2) + 'px, ' + shiftY.toFixed(2) + 'px, 0) ' +
+          'perspective(780px) rotateY(' + tiltY.toFixed(2) + 'deg) rotateX(' + tiltX.toFixed(2) + 'deg) ' +
+          'rotateZ(' + headRoll.toFixed(2) + 'deg)';
+
+        // Pronounced parallax per facial layer for strong 3D depth when looking side to side
+        const parX = lateralTurn * 26 * motionAmp;
+        const parY = pointer.y * 13 * motionAmp;
+
+        sproutsEl.style.transform =
+          'translate3d(' + (parX * 1.12).toFixed(2) + 'px, ' + (parY * 1.10).toFixed(2) + 'px, 0)';
+        eyesEl.style.transform =
+          'translate3d(' + (parX * 1.18).toFixed(2) + 'px, ' + (parY * 1.05).toFixed(2) + 'px, 0)';
+
+        // Gentle, subtle organic sway on each sprout blade (+ lively wiggle when speaking)
+        const speakWiggle = isSpeaking ? Math.sin(t * 10.5) * (1.5 + smoothVocalEnergy * 3.5) * motionAmp : 0;
+        const sproutTilt = (lateralTurn * 3.8 + pointer.velX * 22) * motionAmp;
+        const flick = pointer.sproutImpulse * 0.28 * motionAmp;
+        const swayL = Math.sin(t * 1.6) * 1.1 * motionAmp + sproutTilt * 0.85 + flick * 0.9 + speakWiggle;
+        const swayC = Math.sin(t * 1.9 + 1.1) * 0.8 * motionAmp + sproutTilt * 0.60 + flick * 0.65 - speakWiggle * 0.65;
+        const swayR = Math.cos(t * 1.5) * 1.15 * motionAmp + sproutTilt * 0.90 + flick * 0.95 + speakWiggle * 0.85;
+
+        sproutLeftEl.setAttribute('transform', 'rotate(' + swayL.toFixed(2) + ')');
+        sproutCenterEl.setAttribute('transform', 'rotate(' + swayC.toFixed(2) + ')');
+        sproutRightEl.setAttribute('transform', 'rotate(' + swayR.toFixed(2) + ')');
+
+        // Eyes: smooth pupil tracking + perspective foreshortening when turning sideways
+        const leftTarget = computePupilOffset(-1, pointer.x, pointer.y, lateralTurn);
+        const rightTarget = computePupilOffset(1, pointer.x, pointer.y, lateralTurn);
+
+        smoothLeftPx += (leftTarget.px - smoothLeftPx) * 0.18;
+        smoothLeftPy += (leftTarget.py - smoothLeftPy) * 0.18;
+        smoothRightPx += (rightTarget.px - smoothRightPx) * 0.18;
+        smoothRightPy += (rightTarget.py - smoothRightPy) * 0.18;
+
+        pupilLeftEl.style.transform = 'translate3d(' + smoothLeftPx.toFixed(2) + 'px, ' + smoothLeftPy.toFixed(2) + 'px, 0)';
+        pupilRightEl.style.transform = 'translate3d(' + smoothRightPx.toFixed(2) + 'px, ' + smoothRightPy.toFixed(2) + 'px, 0)';
+
+        const leftForeshorten = 1 - Math.max(0, -lateralTurn) * 0.13 * motionAmp;
+        const rightForeshorten = 1 - Math.max(0, lateralTurn) * 0.13 * motionAmp;
+        const eyeSquashY = 1 - blinkAmount * 0.14;
+        const lidTranslateY = -106 + blinkAmount * 110;
+
+        eyeLeftSphereEl.style.transform =
+          'scale(' + (leftForeshorten * (1 + blinkAmount * 0.03)).toFixed(3) + ', ' + eyeSquashY.toFixed(3) + ')';
+        eyeRightSphereEl.style.transform =
+          'scale(' + (rightForeshorten * (1 + blinkAmount * 0.03)).toFixed(3) + ', ' + eyeSquashY.toFixed(3) + ')';
+        lidLeftEl.style.transform = 'translate3d(0, ' + lidTranslateY.toFixed(1) + '%, 0)';
+        lidRightEl.style.transform = 'translate3d(0, ' + lidTranslateY.toFixed(1) + '%, 0)';
+
+        // Mouth: real-time up-and-down talking animation when audio plays, gentle idle breath otherwise
+        const moveSpeed = Math.hypot(pointer.velX, pointer.velY);
+        mouthCyclePhase += (0.022 + Math.min(0.06, moveSpeed * 0.55)) * motionAmp;
+        const naturalChewWave = Math.sin(mouthCyclePhase) * 10.5 * motionAmp;
+        const talkingDelta = -36 + smoothVocalEnergy * 60;
+        const targetMouthDelta = isSpeaking
+          ? talkingDelta + pointer.pulse * 8
+          : naturalChewWave + pointer.petLevel * 5 + pointer.pulse * 12;
+        smoothMouthDelta += (targetMouthDelta - smoothMouthDelta) * (isSpeaking ? 0.36 : 0.14);
+
+        const mouthWidthScale =
+          1 - Math.abs(lateralTurn) * 0.08 * motionAmp - smoothMouthDelta * 0.0022 + pointer.petLevel * 0.04;
+        const mouthBounceY = isSpeaking ? (smoothVocalEnergy * 3.5 * motionAmp) : 0;
+
+        if (Math.abs(smoothMouthDelta - lastMouthDepth) > 0.05) {
+          updateMouthShape(smoothMouthDelta);
+          lastMouthDepth = smoothMouthDelta;
+        }
+        mouthWrapEl.style.transform =
+          'translate3d(' + (parX * 1.04).toFixed(2) + 'px, ' + (parY * 0.96 + mouthBounceY).toFixed(2) + 'px, 0) ' +
+          'scaleX(' + mouthWidthScale.toFixed(3) + ')';
+
+        requestAnimationFrame(render);
+      }
+
+      requestAnimationFrame(render);
+    })();
+  </script>
+</body>
+</html>
