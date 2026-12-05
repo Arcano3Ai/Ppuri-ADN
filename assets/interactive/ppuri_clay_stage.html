@@ -76,8 +76,7 @@
       position: fixed;
       inset: 0;
       overflow: hidden;
-      display: grid;
-      place-items: center;
+      display: block;
       background:
         radial-gradient(
           ellipse 95% 95% at 50% 50%,
@@ -140,13 +139,15 @@
        Centered Face & Sprouts Stage
        ========================================================================== */
     .ppuri-stage {
-      position: relative;
+      position: absolute;
+      left: 50%;
+      top: calc(50% - 24px);
       width: 340px;
       height: 420px;
       display: flex;
       align-items: center;
       justify-content: center;
-      transform: scale(var(--stage-scale));
+      transform: translate(-50%, -50%) scale(var(--stage-scale));
       transform-origin: center center;
       pointer-events: none;
       will-change: transform;
@@ -456,6 +457,16 @@
     @keyframes speakPulse {
       0% { transform: scale(0.9); }
       100% { transform: scale(1.25); }
+    }
+
+    @media (max-width: 480px) {
+      .ppuri-stage {
+        top: calc(50% - 22px);
+      }
+      .ppuri-audio-dock {
+        bottom: 10px;
+        padding: 4px 11px 4px 5px;
+      }
     }
   </style>
 </head>
@@ -866,12 +877,16 @@
       function updateStageScale() {
         viewW = Math.max(1, window.innerWidth);
         viewH = Math.max(1, window.innerHeight);
-        stageScale = Math.max(0.68, Math.min(1.45, Math.min(viewW / 460, viewH / 520)));
+        const availW = Math.max(120, viewW - 24);
+        const availH = Math.max(120, viewH - 76);
+        stageScale = Math.max(0.36, Math.min(1.45, Math.min(availW / 360, availH / 415)));
         root.style.setProperty('--stage-scale', stageScale.toFixed(3));
       }
 
       updateStageScale();
+      requestAnimationFrame(updateStageScale);
       window.addEventListener('resize', updateStageScale, { passive: true });
+      window.addEventListener('orientationchange', updateStageScale, { passive: true });
 
       // Pointer, velocity, lateral turn, and tactile state
       const pointer = {

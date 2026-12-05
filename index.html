@@ -212,47 +212,6 @@
       cursor: text !important;
     }
 
-    /* Ambient Falling Leaves Layer */
-    #falling-leaves {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 25;
-      overflow: hidden;
-    }
-
-    .ambient-leaf {
-      position: absolute;
-      top: -12vh;
-      opacity: 0;
-      filter: drop-shadow(0 5px 8px rgba(30, 27, 24, 0.16));
-      will-change: transform, opacity;
-      animation-name: leafDriftFall;
-      animation-timing-function: linear;
-      animation-iteration-count: infinite;
-    }
-
-    @keyframes leafDriftFall {
-      0% {
-        transform: translate3d(0, -10vh, 0) rotateZ(0deg) rotateX(0deg) scale(0.95);
-        opacity: 0;
-      }
-      10% {
-        opacity: var(--leaf-opacity, 0.72);
-      }
-      50% {
-        transform: translate3d(var(--sway-x, 46px), 52vh, 0) rotateZ(var(--rot-mid, 150deg)) rotateX(35deg) scale(1.06);
-        opacity: var(--leaf-opacity, 0.72);
-      }
-      90% {
-        opacity: var(--leaf-opacity, 0.62);
-      }
-      100% {
-        transform: translate3d(calc(var(--sway-x, 46px) * -0.7), 114vh, 0) rotateZ(var(--rot-end, 330deg)) rotateX(0deg) scale(0.95);
-        opacity: 0;
-      }
-    }
-
     /* Audio Studio Equalizer Bars (Animate strictly while playing) */
     .eq-bars {
       display: flex;
@@ -464,7 +423,6 @@
       html {
         scroll-behavior: auto;
       }
-      .ambient-leaf,
       .ambient-blob {
         display: none !important;
         animation: none !important;
@@ -505,29 +463,9 @@
     <div class="ambient-blob w-96 h-96 bg-[#C9B6FF]/60 bottom-[-5rem] left-[24%]" style="animation-delay: -7s;"></div>
   </div>
 
-  <!-- Shared SVG Clay Petal Definitions (3D Clay Purple, Orchid & Glowing Mint) -->
-  <svg class="hidden" aria-hidden="true">
+  <!-- Shared SVG Storybook Cloud Definitions -->
+  <svg style="position:absolute;width:0;height:0;overflow:hidden;pointer-events:none" aria-hidden="true">
     <defs>
-      <radialGradient id="clayViolet" cx="35%" cy="30%" r="72%">
-        <stop offset="0%" stop-color="#D5A6FF"/>
-        <stop offset="52%" stop-color="#9B5DE5"/>
-        <stop offset="100%" stop-color="#6B35B8"/>
-      </radialGradient>
-      <radialGradient id="clayOrchid" cx="38%" cy="28%" r="72%">
-        <stop offset="0%" stop-color="#FAD4FF"/>
-        <stop offset="55%" stop-color="#D47AE8"/>
-        <stop offset="100%" stop-color="#9A45B5"/>
-      </radialGradient>
-      <radialGradient id="clayMintGlow" cx="42%" cy="68%" r="72%">
-        <stop offset="0%" stop-color="#E6FFF7"/>
-        <stop offset="48%" stop-color="#8EF2D8"/>
-        <stop offset="100%" stop-color="#4ABFA2"/>
-      </radialGradient>
-      <radialGradient id="clayLilacGlow" cx="40%" cy="65%" r="72%">
-        <stop offset="0%" stop-color="#F6E8FF"/>
-        <stop offset="52%" stop-color="#BE8DF7"/>
-        <stop offset="100%" stop-color="#844AC9"/>
-      </radialGradient>
       <linearGradient id="cloudClayShade" x1="0%" y1="0%" x2="0%" y2="100%">
         <stop offset="0%" stop-color="#FFFFFF"/>
         <stop offset="72%" stop-color="#FFFFFF"/>
@@ -541,70 +479,6 @@
       <rect x="46" y="52" width="102" height="30" rx="15" fill="url(#cloudClayShade)"/>
     </symbol>
   </svg>
-
-  <!-- Ambient Falling Leaves Background Layer (3D Clay Purple & Glowing Mint Petals) -->
-  <div id="falling-leaves" aria-hidden="true">
-    <div class="ambient-leaf" style="left: 2%; animation-duration: 15s; animation-delay: -2s; --sway-x: 42px; --rot-mid: 130deg; --rot-end: 300deg; --leaf-opacity: 0.88;">
-      <svg width="38" height="38" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayViolet)"/><path d="M13 8.5C11.5 12 11.5 17 13 21.5" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 8%; animation-duration: 20s; animation-delay: -9s; --sway-x: -34px; --rot-mid: -140deg; --rot-end: -290deg; --leaf-opacity: 0.86;">
-      <svg width="34" height="34" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayMintGlow)"/><path d="M13 8.5C11.5 12 11.5 17 13 21.5" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.5" stroke-linecap="round"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 15%; animation-duration: 17s; animation-delay: -5s; --sway-x: 48px; --rot-mid: 165deg; --rot-end: 345deg; --leaf-opacity: 0.84;">
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayOrchid)"/><path d="M13 9C11.8 12.5 11.8 17 13 21" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="1.5" stroke-linecap="round"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 22%; animation-duration: 22s; animation-delay: -14s; --sway-x: -40px; --rot-mid: -115deg; --rot-end: -260deg; --leaf-opacity: 0.88;">
-      <svg width="44" height="44" viewBox="0 0 36 36" fill="none"><path d="M16 4C9 9 8 20 14 31C21 22 21 11 16 4Z" fill="url(#clayViolet)"/><path d="M23 8C16 11 14 21 18 31C26 24 27 14 23 8Z" fill="url(#clayMintGlow)"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 29%; animation-duration: 18s; animation-delay: -1s; --sway-x: 34px; --rot-mid: 150deg; --rot-end: 315deg; --leaf-opacity: 0.86;">
-      <svg width="34" height="34" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayLilacGlow)"/><path d="M13 8.5C11.5 12 11.5 17 13 21.5" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 36%; animation-duration: 24s; animation-delay: -17s; --sway-x: 44px; --rot-mid: 175deg; --rot-end: 355deg; --leaf-opacity: 0.82;">
-      <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayMintGlow)"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 44%; animation-duration: 16s; animation-delay: -7s; --sway-x: -32px; --rot-mid: -135deg; --rot-end: -295deg; --leaf-opacity: 0.9;">
-      <svg width="42" height="42" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayViolet)"/><path d="M13 8.5C11.5 12 11.5 17 13 21.5" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 52%; animation-duration: 21s; animation-delay: -12s; --sway-x: -46px; --rot-mid: -150deg; --rot-end: -320deg; --leaf-opacity: 0.86;">
-      <svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayOrchid)"/><path d="M13 8.5C11.5 12 11.5 17 13 21.5" stroke="#FFFFFF" stroke-opacity="0.5" stroke-width="1.5" stroke-linecap="round"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 59%; animation-duration: 19s; animation-delay: -4s; --sway-x: 38px; --rot-mid: 120deg; --rot-end: 270deg; --leaf-opacity: 0.86;">
-      <svg width="34" height="34" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayMintGlow)"/><path d="M13 8.5C11.5 12 11.5 17 13 21.5" stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="1.4" stroke-linecap="round"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 66%; animation-duration: 23s; animation-delay: -19s; --sway-x: -38px; --rot-mid: -145deg; --rot-end: -310deg; --leaf-opacity: 0.84;">
-      <svg width="42" height="42" viewBox="0 0 36 36" fill="none"><path d="M14 5C8 10 8 21 15 31C21 22 20 11 14 5Z" fill="url(#clayOrchid)"/><path d="M23 7C16 11 15 21 19 31C27 24 28 14 23 7Z" fill="url(#clayMintGlow)"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 73%; animation-duration: 17s; animation-delay: -10s; --sway-x: -32px; --rot-mid: -125deg; --rot-end: -275deg; --leaf-opacity: 0.88;">
-      <svg width="38" height="38" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayViolet)"/><path d="M13 8.5C11.5 12 11.5 17 13 21.5" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 80%; animation-duration: 20s; animation-delay: -6s; --sway-x: -26px; --rot-mid: 140deg; --rot-end: 300deg; --leaf-opacity: 0.84;">
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayLilacGlow)"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 87%; animation-duration: 18s; animation-delay: -15s; --sway-x: -28px; --rot-mid: -155deg; --rot-end: -330deg; --leaf-opacity: 0.86;">
-      <svg width="34" height="34" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayMintGlow)"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 93%; animation-duration: 21s; animation-delay: -3s; --sway-x: -32px; --rot-mid: 135deg; --rot-end: 295deg; --leaf-opacity: 0.86;">
-      <svg width="38" height="38" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayViolet)"/><path d="M13 8.5C11.5 12 11.5 17 13 21.5" stroke="#FFFFFF" stroke-opacity="0.45" stroke-width="1.5" stroke-linecap="round"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 20%; animation-duration: 25s; animation-delay: -21s; --sway-x: 44px; --rot-mid: 165deg; --rot-end: 340deg; --leaf-opacity: 0.8;">
-      <svg width="34" height="34" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayOrchid)"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 48%; animation-duration: 22s; animation-delay: -11s; --sway-x: -36px; --rot-mid: -130deg; --rot-end: -280deg; --leaf-opacity: 0.84;">
-      <svg width="30" height="30" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayMintGlow)"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 63%; animation-duration: 26s; animation-delay: -13s; --sway-x: 34px; --rot-mid: 135deg; --rot-end: 290deg; --leaf-opacity: 0.84;">
-      <svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayLilacGlow)"/><path d="M13 8.5C11.5 12 11.5 17 13 21.5" stroke="#FFFFFF" stroke-opacity="0.48" stroke-width="1.4" stroke-linecap="round"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 39%; animation-duration: 19s; animation-delay: -8s; --sway-x: -30px; --rot-mid: -120deg; --rot-end: -265deg; --leaf-opacity: 0.86;">
-      <svg width="34" height="34" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayViolet)"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 84%; animation-duration: 24s; animation-delay: -16s; --sway-x: -38px; --rot-mid: 155deg; --rot-end: 325deg; --leaf-opacity: 0.82;">
-      <svg width="32" height="32" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayOrchid)"/></svg>
-    </div>
-    <div class="ambient-leaf" style="left: 12%; animation-duration: 23s; animation-delay: -18s; --sway-x: 36px; --rot-mid: 145deg; --rot-end: 310deg; --leaf-opacity: 0.84;">
-      <svg width="36" height="36" viewBox="0 0 32 32" fill="none"><path d="M16 2C9.5 7.5 8 19.5 16 30C24 19.5 22.5 7.5 16 2Z" fill="url(#clayMintGlow)"/><path d="M13 8.5C11.5 12 11.5 17 13 21.5" stroke="#FFFFFF" stroke-opacity="0.52" stroke-width="1.4" stroke-linecap="round"/></svg>
-    </div>
-  </div>
 
   <!-- Sticky Single-Row Top Navigation Bar -->
   <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b-2 border-[#FFD166]/70 shadow-sm">
@@ -748,29 +622,29 @@
         </div>
 
         <!-- Quick Action Row -->
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 max-w-4xl mx-auto">
-          <a href="#creative-process" class="clay-btn clay-btn-earth px-5 py-2.5 rounded-2xl text-sm font-bold inline-flex items-center gap-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
+        <div class="mt-8 grid grid-cols-2 sm:flex sm:flex-wrap sm:items-center sm:justify-center gap-2.5 sm:gap-3 max-w-4xl mx-auto">
+          <a href="#creative-process" class="clay-btn clay-btn-earth w-full sm:w-auto px-3 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center justify-center text-center gap-1.5 sm:gap-2">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>
             <span data-i18n="cta_dna">View Character DNA</span>
           </a>
-          <a href="#songs" class="clay-btn clay-btn-sprout px-5 py-2.5 rounded-2xl text-sm font-bold inline-flex items-center gap-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+          <a href="#songs" class="clay-btn clay-btn-sprout w-full sm:w-auto px-3 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center justify-center text-center gap-1.5 sm:gap-2">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
             <span data-i18n="cta_songs">Listen to Songs</span>
           </a>
-          <a href="#qa-rejects" class="clay-btn clay-btn-coral px-5 py-2.5 rounded-2xl text-sm font-bold inline-flex items-center gap-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <a href="#qa-rejects" class="clay-btn clay-btn-coral w-full sm:w-auto px-3 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center justify-center text-center gap-1.5 sm:gap-2">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
             <span data-i18n="cta_qa">QA Rejection Log</span>
           </a>
-          <a href="docs/sergio_perez_resume_en_es.pdf" target="_blank" rel="noopener" class="clay-btn bg-[#7CC6FE] text-[#0E2E47] border-2 border-[#59AEF2] px-5 py-2.5 rounded-2xl text-sm font-extrabold inline-flex items-center gap-2 hover:bg-[#6ABDFD]">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <a href="docs/sergio_perez_resume_en_es.pdf" target="_blank" rel="noopener" class="clay-btn bg-[#7CC6FE] text-[#0E2E47] border-2 border-[#59AEF2] w-full sm:w-auto px-3 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-extrabold inline-flex items-center justify-center text-center gap-1.5 sm:gap-2 hover:bg-[#6ABDFD]">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
             <span data-i18n="cta_resume_pdf">Resume / CV PDF (EN/ES)</span>
           </a>
-          <a href="docs/sergio_perez_application_en.pdf" target="_blank" rel="noopener" class="clay-btn clay-btn-sunny px-5 py-2.5 rounded-2xl text-sm font-bold inline-flex items-center gap-2">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <a href="docs/sergio_perez_application_en.pdf" target="_blank" rel="noopener" class="clay-btn clay-btn-sunny w-full sm:w-auto px-3 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center justify-center text-center gap-1.5 sm:gap-2">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             <span data-i18n="cta_app_pdf">Application PDF</span>
           </a>
-          <a href="docs/circuscompany_audit_report_en.pdf" target="_blank" rel="noopener" class="clay-btn bg-white border-2 border-[#DECBB4] text-earth px-5 py-2.5 rounded-2xl text-sm font-bold inline-flex items-center gap-2 hover:bg-clay">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          <a href="docs/circuscompany_audit_report_en.pdf" target="_blank" rel="noopener" class="clay-btn bg-white border-2 border-[#DECBB4] text-earth w-full sm:w-auto px-3 sm:px-5 py-2.5 rounded-2xl text-xs sm:text-sm font-bold inline-flex items-center justify-center text-center gap-1.5 sm:gap-2 hover:bg-clay">
+            <svg class="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
             <span data-i18n="cta_audit_pdf">Audit Report PDF</span>
           </a>
         </div>
@@ -840,7 +714,7 @@
             </a>
           </div>
 
-          <div class="relative aspect-[4/3] sm:aspect-video w-full rounded-2xl overflow-hidden border-2 border-[#E3D0B8] shadow-inner bg-[#6E4225]">
+          <div class="relative h-[320px] sm:h-auto sm:aspect-video w-full rounded-2xl overflow-hidden border-2 border-[#E3D0B8] shadow-inner bg-[#6E4225]">
             <iframe
               id="ppuri-clay-iframe"
               src="assets/interactive/ppuri_clay_stage.html"
