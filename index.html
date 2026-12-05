@@ -1479,177 +1479,6 @@
         </svg>
       </div>
     </section>
-
-    <!-- =========================================================
-         HIDDEN SECTION: AI ANALYSIS — SERGIO AI AGENT AUDITORY
-         Revealed via the bottom "AI Analysis" button or #ai-analysis
-         ========================================================= -->
-    <section id="ai-analysis" class="hidden relative py-14 sm:py-20 bg-[#141824] text-[#F8FAFC] border-t-4 border-[#6BBF59]">
-      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <!-- Header Bar -->
-        <div class="flex flex-wrap items-start justify-between gap-4 mb-8">
-          <div class="max-w-3xl">
-            <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1 rounded-full bg-sprout/20 border border-sprout/50 text-[#9AE17B] font-mono text-xs font-bold uppercase tracking-wider mb-3">
-              <span class="w-2 h-2 rounded-full bg-sprout animate-pulse"></span>
-              <span data-i18n="ai_kicker">Live Automated Probe · Target: https://wagzak.io/</span>
-            </div>
-            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight">
-              Sergio AI Agent Auditory
-            </h2>
-            <p class="text-slate-300 text-sm sm:text-base mt-2 leading-relaxed" data-i18n="ai_subtitle">
-              Real-time HTTP, SEO/OpenGraph, localization, security-header, and performance audit executed directly against live https://wagzak.io/, /en, and /es endpoints.
-            </p>
-          </div>
-          <button id="close-ai-analysis-btn" type="button"
-                  class="px-4 py-2 rounded-xl bg-white/10 hover:bg-coral text-white text-xs font-bold border border-white/15 transition-colors inline-flex items-center gap-1.5 shrink-0">
-            <span data-i18n="ai_close">Hide AI Analysis</span> ✕
-          </button>
-        </div>
-
-        <!-- Measured Live Telemetry Strip -->
-        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <div class="rounded-2xl bg-[#1D2333] border border-white/10 p-4">
-            <div class="font-mono text-[11px] text-sprout font-bold uppercase" data-i18n="ai_m1_lbl">Live Route Health</div>
-            <div class="font-display font-bold text-2xl text-white mt-1">HTTP 200 (9/9)</div>
-            <div class="font-mono text-xs text-slate-300 mt-1">/ 1,101ms · /en 603ms · /es 610ms · gzip</div>
-          </div>
-          <div class="rounded-2xl bg-[#1D2333] border border-white/10 p-4">
-            <div class="font-mono text-[11px] text-[#FFD166] font-bold uppercase" data-i18n="ai_m2_lbl">Unbundled Assets</div>
-            <div class="font-display font-bold text-2xl text-white mt-1">18 CSS · 26 JS</div>
-            <div class="font-mono text-xs text-slate-300 mt-1">175.6 KB HTML · 6 blocking · max-age=0</div>
-          </div>
-          <div class="rounded-2xl bg-[#1D2333] border border-coral/50 p-4">
-            <div class="font-mono text-[11px] text-[#FF8A7A] font-bold uppercase" data-i18n="ai_m3_lbl">Security &amp; Privacy</div>
-            <div class="font-display font-bold text-2xl text-[#FF8A7A] mt-1">0 / 6 Headers</div>
-            <div class="font-mono text-xs text-slate-300 mt-1">AdSense + GA4 in kids &lt;head&gt;</div>
-          </div>
-          <div class="rounded-2xl bg-[#1D2333] border border-coral/50 p-4">
-            <div class="font-mono text-[11px] text-[#FF8A7A] font-bold uppercase" data-i18n="ai_m4_lbl">SEO &amp; Sitemap</div>
-            <div class="font-display font-bold text-2xl text-[#FF8A7A] mt-1">46 MB / 50 MB</div>
-            <div class="font-mono text-xs text-slate-300 mt-1">Raw meta.title · 96/147 empty alt</div>
-          </div>
-        </div>
-
-        <!-- 10 Specific Findings Strictly Ordered by Priority (P0 -> P1 -> P2) -->
-        <div class="space-y-4 mb-8">
-          <!-- P0-1 -->
-          <article class="rounded-2xl bg-[#1C2232] border-l-4 border-coral p-4 sm:p-5">
-            <div class="flex flex-wrap items-center gap-2 mb-1.5">
-              <span class="px-2.5 py-0.5 rounded-md bg-coral text-white font-mono text-[11px] font-bold">P0-1 · CRITICAL</span>
-              <span class="font-mono text-[11px] text-[#FF9B8E] font-semibold">SEO &amp; OpenGraph</span>
-            </div>
-            <h3 class="font-display font-bold text-base sm:text-lg text-white mb-1" data-i18n="ai_p01_t">Unresolved i18n Keys (&quot;meta.title&quot; / &quot;meta.description&quot;) in Live HTML</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="ai_p01_d">Across /, /en, and /es, server HTML outputs literal &quot;meta.title&quot; and &quot;meta.description&quot; in meta description, og:title, og:description, twitter:title, and twitter:description. Social crawlers don't run client JS, breaking WhatsApp/LinkedIn/Google previews. Fix: pre-render localized meta tags at build time.</p>
-          </article>
-
-          <!-- P0-2 -->
-          <article class="rounded-2xl bg-[#1C2232] border-l-4 border-coral p-4 sm:p-5">
-            <div class="flex flex-wrap items-center gap-2 mb-1.5">
-              <span class="px-2.5 py-0.5 rounded-md bg-coral text-white font-mono text-[11px] font-bold">P0-2 · CRITICAL</span>
-              <span class="font-mono text-[11px] text-[#FF9B8E] font-semibold">Kids' Privacy / COPPA</span>
-            </div>
-            <h3 class="font-display font-bold text-base sm:text-lg text-white mb-1" data-i18n="ai_p02_t">Google AdSense (ca-pub-3743470385048853) &amp; GA4 (G-C5ZNRWJBB8) on a Kids' Landing Page</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="ai_p02_d">Both adsbygoogle.js and gtag.js load directly inside &lt;head&gt; on a children's EdTech site. Beyond hurting initial render, third-party ad networks on kids' pages trigger strict COPPA / GDPR-K compliance obligations. Fix: isolate ad scripts behind adult/parent gates and enforce child-directed privacy flags.</p>
-          </article>
-
-          <!-- P0-3 -->
-          <article class="rounded-2xl bg-[#1C2232] border-l-4 border-coral p-4 sm:p-5">
-            <div class="flex flex-wrap items-center gap-2 mb-1.5">
-              <span class="px-2.5 py-0.5 rounded-md bg-coral text-white font-mono text-[11px] font-bold">P0-3 · CRITICAL</span>
-              <span class="font-mono text-[11px] text-[#FF9B8E] font-semibold">HTTP Security Headers</span>
-            </div>
-            <h3 class="font-display font-bold text-base sm:text-lg text-white mb-1" data-i18n="ai_p03_t">0 / 6 Standard Defensive HTTP Security Headers Present</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="ai_p03_d">Google Frontend serves the domain without Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, or Permissions-Policy. Fix: configure all 6 headers at the CDN/reverse-proxy layer.</p>
-          </article>
-
-          <!-- P1-1 -->
-          <article class="rounded-2xl bg-[#1C2232] border-l-4 border-[#FFD166] p-4 sm:p-5">
-            <div class="flex flex-wrap items-center gap-2 mb-1.5">
-              <span class="px-2.5 py-0.5 rounded-md bg-[#FFD166] text-[#1E1B18] font-mono text-[11px] font-bold">P1-1 · HIGH</span>
-              <span class="font-mono text-[11px] text-[#FFD166] font-semibold">Locale Integrity</span>
-            </div>
-            <h3 class="font-display font-bold text-base sm:text-lg text-white mb-1" data-i18n="ai_p11_t">Hardcoded /ko Outbound Links Inside Spanish (/es) Page</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="ai_p11_d">On https://wagzak.io/es (html lang=&quot;es&quot;), navigation/cards still link to https://zemina.wagzak.io/ko/contents and https://talk.quiga.io/ko, silently resetting Spanish visitors back to Korean. Fix: propagate active locale across all subdomains.</p>
-          </article>
-
-          <!-- P1-2 -->
-          <article class="rounded-2xl bg-[#1C2232] border-l-4 border-[#FFD166] p-4 sm:p-5">
-            <div class="flex flex-wrap items-center gap-2 mb-1.5">
-              <span class="px-2.5 py-0.5 rounded-md bg-[#FFD166] text-[#1E1B18] font-mono text-[11px] font-bold">P1-2 · HIGH</span>
-              <span class="font-mono text-[11px] text-[#FFD166] font-semibold">Character IP Governance (robots.txt)</span>
-            </div>
-            <h3 class="font-display font-bold text-base sm:text-lg text-white mb-1" data-i18n="ai_p12_t">robots.txt Contradiction Cancels Character IP Image Protection</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="ai_p12_d">robots.txt blocks /assets/images/characters/, /character-page/, and /story/ under User-agent: * (# Character IP Image Protection), but later grants explicit Allow: / to GPTBot, ChatGPT-User, Google-Extended, anthropic-ai, Claude-Web, and Mediapartners-Google—overriding the protection rule. Fix: explicitly repeat Disallow paths inside every bot group.</p>
-          </article>
-
-          <!-- P1-3 -->
-          <article class="rounded-2xl bg-[#1C2232] border-l-4 border-[#FFD166] p-4 sm:p-5">
-            <div class="flex flex-wrap items-center gap-2 mb-1.5">
-              <span class="px-2.5 py-0.5 rounded-md bg-[#FFD166] text-[#1E1B18] font-mono text-[11px] font-bold">P1-3 · HIGH</span>
-              <span class="font-mono text-[11px] text-[#FFD166] font-semibold">Performance Waterfall &amp; Caching</span>
-            </div>
-            <h3 class="font-display font-bold text-base sm:text-lg text-white mb-1" data-i18n="ai_p13_t">44 Unbundled Assets, Duplicate CSS, 6 Blocking Scripts &amp; max-age=0</h3>
-            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed" data-i18n="ai_p13_d">175.6 KB HTML (1,101ms TTFB) loads 18 separate CSS files—with /css/fonts/pretendard-subset.css duplicated twice—plus 26 external JS files (6 render-blocking without defer/async), 5 inline scripts (17.3 KB), manual ?v= strings, Cache-Control: public, max-age=0, and no ETag. Fix: bundle CSS/JS with Vite, deduplicate fonts, and enable edge caching.</p>
-          </article>
-
-          <!-- P2-1..4 in 2x2 grid -->
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
-            <article class="rounded-2xl bg-[#1C2232] border-l-4 border-[#7CC6FE] p-4 sm:p-5">
-              <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="px-2.5 py-0.5 rounded-md bg-[#7CC6FE] text-[#0E2E47] font-mono text-[11px] font-bold">P2-1 · MEDIUM</span>
-                <span class="font-mono text-[11px] text-[#7CC6FE] font-semibold">Production Hygiene</span>
-              </div>
-              <h3 class="font-display font-bold text-base text-white mb-1" data-i18n="ai_p21_t">Test &amp; Clone Routes Exposed in robots.txt</h3>
-              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="ai_p21_d">robots.txt lists internal staging artifacts: /test-height.html, /test-height2.html, /story-title-sample.html, /3d-sample.html, and /duolingo-clone/. Fix: remove test/prototype pages from production builds.</p>
-            </article>
-
-            <article class="rounded-2xl bg-[#1C2232] border-l-4 border-[#7CC6FE] p-4 sm:p-5">
-              <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="px-2.5 py-0.5 rounded-md bg-[#7CC6FE] text-[#0E2E47] font-mono text-[11px] font-bold">P2-2 · MEDIUM</span>
-                <span class="font-mono text-[11px] text-[#7CC6FE] font-semibold">Canonical Routing</span>
-              </div>
-              <h3 class="font-display font-bold text-base text-white mb-1" data-i18n="ai_p22_t">Duplicate /jump &amp; ./jump.html Both Return HTTP 200</h3>
-              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="ai_p22_d">The homepage links to both https://wagzak.io/jump and ./jump.html, and both return HTTP 200 independently instead of canonicalizing. Fix: unify links to /jump and 301-redirect /jump.html.</p>
-            </article>
-
-            <article class="rounded-2xl bg-[#1C2232] border-l-4 border-[#7CC6FE] p-4 sm:p-5">
-              <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="px-2.5 py-0.5 rounded-md bg-[#7CC6FE] text-[#0E2E47] font-mono text-[11px] font-bold">P2-3 · MEDIUM</span>
-                <span class="font-mono text-[11px] text-[#7CC6FE] font-semibold">Sitemap Scaling Cap</span>
-              </div>
-              <h3 class="font-display font-bold text-base text-white mb-1" data-i18n="ai_p23_t">ZemiNa Sitemap at 46 MB (Google Hard Limit: 50 MB)</h3>
-              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="ai_p23_d">sitemap.xml notes ZemiNa's sitemap already weighs 46 MB—dangerously close to Google's 50 MB ceiling. Fix: auto-shard into gzipped .xml.gz chunks under 10 MB each.</p>
-            </article>
-
-            <article class="rounded-2xl bg-[#1C2232] border-l-4 border-[#7CC6FE] p-4 sm:p-5">
-              <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="px-2.5 py-0.5 rounded-md bg-[#7CC6FE] text-[#0E2E47] font-mono text-[11px] font-bold">P2-4 · MEDIUM</span>
-                <span class="font-mono text-[11px] text-[#7CC6FE] font-semibold">Accessibility (a11y)</span>
-              </div>
-              <h3 class="font-display font-bold text-base text-white mb-1" data-i18n="ai_p24_t">96 of 147 Images Carry Empty alt=&quot;&quot; Attributes</h3>
-              <p class="text-xs text-slate-300 leading-relaxed" data-i18n="ai_p24_d">65% of &lt;img&gt; tags have empty alt=&quot;&quot;. Fix: reserve empty alt strictly for decorative icons and populate localized descriptive alt text on character &amp; app visuals.</p>
-            </article>
-          </div>
-        </div>
-
-        <!-- Verified Strengths & Final Agent Conclusion -->
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-          <div class="rounded-3xl bg-[#182825] border border-sprout/40 p-5 sm:p-6">
-            <h3 class="font-display font-bold text-lg text-[#9AE17B] mb-2" data-i18n="ai_ok_t">Verified Live Strengths (Objective Balance)</h3>
-            <ul class="space-y-2 text-xs sm:text-sm text-slate-200 list-disc list-inside">
-              <li data-i18n="ai_ok_1">All 9 tested routes (/, /en, /es, /services, /jump, /hangul, /shop, run, zemina, play, characters) + robots.txt + sitemap.xml return HTTP 200 with gzip.</li>
-              <li data-i18n="ai_ok_2">Image engineering is strong: 147/147 WebP format, 112/147 lazy-loaded, and 0 missing width/height attributes (low CLS risk).</li>
-              <li data-i18n="ai_ok_3">64/64 external target=&quot;_blank&quot; links include rel=&quot;noopener&quot;, valid JSON-LD, 52 hreflangs, and a 56.4 KB OG banner (&lt; 300 KB).</li>
-            </ul>
-          </div>
-
-          <div class="rounded-3xl bg-gradient-to-br from-[#1F273B] to-[#261F36] border border-[#C9B6FF]/45 p-5 sm:p-6">
-            <h3 class="font-display font-bold text-lg text-[#FFD166] mb-2" data-i18n="ai_conc_t">Agent Auditory Conclusion &amp; 3-Step Fix</h3>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed" data-i18n="ai_conc_d">WAGZAK already nails WebP delivery, dimensions, and 52-locale reach, but lacks pre-release engineering gates: unresolved meta keys, COPPA-sensitive ad tags in &lt;head&gt;, 0/6 security headers, /ko link leaks, and 44 unbundled assets. Executing (1) build-time meta/bundling, (2) edge security + cross-subdomain locale lock, and (3) CI Playwright QA gates resolves all P0/P1 defects cleanly.</p>
-          </div>
-        </div>
-      </div>
-    </section>
   </main>
 
   <!-- Clean Footer -->
@@ -1680,11 +1509,6 @@
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
           <span>GitHub Repository · Arcano3Ai/Ppuri-ADN</span>
         </a>
-        <button id="open-ai-analysis-btn" type="button" aria-expanded="false" aria-controls="ai-analysis"
-                class="clay-btn clay-btn-sprout px-4 py-2.5 rounded-xl inline-flex items-center gap-2">
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 2a4 4 0 0 1 4 4v2h2a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2V6a4 4 0 0 1 4-4z"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/></svg>
-          <span data-i18n="footer_ai_btn">AI Analysis</span>
-        </button>
       </div>
     </div>
   </footer>
@@ -2031,40 +1855,6 @@
           open_pdf: "Open PDF",
           open_json: "Inspect JSON",
           footer_note: "Built as a zero-backend static PoC for Circuscompany (WAGZAK, WAGZAK RUN, WAGZAK PLAY, Quiga).",
-          footer_ai_btn: "AI Analysis",
-          ai_kicker: "Live Automated Probe · Target: https://wagzak.io/",
-          ai_subtitle: "Real-time HTTP, SEO/OpenGraph, localization, security-header, and performance audit executed directly against live https://wagzak.io/, /en, and /es endpoints.",
-          ai_close: "Hide AI Analysis",
-          ai_m1_lbl: "Live Route Health",
-          ai_m2_lbl: "Unbundled Assets",
-          ai_m3_lbl: "Security & Privacy",
-          ai_m4_lbl: "SEO & Sitemap",
-          ai_p01_t: "Unresolved i18n Keys (\"meta.title\" / \"meta.description\") in Live HTML",
-          ai_p01_d: "Across /, /en, and /es, server HTML outputs literal \"meta.title\" and \"meta.description\" in meta description, og:title, og:description, twitter:title, and twitter:description. Social crawlers don't run client JS, breaking WhatsApp/LinkedIn/Google previews. Fix: pre-render localized meta tags at build time.",
-          ai_p02_t: "Google AdSense (ca-pub-3743470385048853) & GA4 (G-C5ZNRWJBB8) on a Kids' Landing Page",
-          ai_p02_d: "Both adsbygoogle.js and gtag.js load directly inside <head> on a children's EdTech site. Beyond hurting initial render, third-party ad networks on kids' pages trigger strict COPPA / GDPR-K compliance obligations. Fix: isolate ad scripts behind adult/parent gates and enforce child-directed privacy flags.",
-          ai_p03_t: "0 / 6 Standard Defensive HTTP Security Headers Present",
-          ai_p03_d: "Google Frontend serves the domain without Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, or Permissions-Policy. Fix: configure all 6 headers at the CDN/reverse-proxy layer.",
-          ai_p11_t: "Hardcoded /ko Outbound Links Inside Spanish (/es) Page",
-          ai_p11_d: "On https://wagzak.io/es (html lang=\"es\"), navigation/cards still link to https://zemina.wagzak.io/ko/contents and https://talk.quiga.io/ko, silently resetting Spanish visitors back to Korean. Fix: propagate active locale across all subdomains.",
-          ai_p12_t: "robots.txt Contradiction Cancels Character IP Image Protection",
-          ai_p12_d: "robots.txt blocks /assets/images/characters/, /character-page/, and /story/ under User-agent: * (# Character IP Image Protection), but later grants explicit Allow: / to GPTBot, ChatGPT-User, Google-Extended, anthropic-ai, Claude-Web, and Mediapartners-Google—overriding the protection rule. Fix: explicitly repeat Disallow paths inside every bot group.",
-          ai_p13_t: "44 Unbundled Assets, Duplicate CSS, 6 Blocking Scripts & max-age=0",
-          ai_p13_d: "175.6 KB HTML (1,101ms TTFB) loads 18 separate CSS files—with /css/fonts/pretendard-subset.css duplicated twice—plus 26 external JS files (6 render-blocking without defer/async), 5 inline scripts (17.3 KB), manual ?v= strings, Cache-Control: public, max-age=0, and no ETag. Fix: bundle CSS/JS with Vite, deduplicate fonts, and enable edge caching.",
-          ai_p21_t: "Test & Clone Routes Exposed in robots.txt",
-          ai_p21_d: "robots.txt lists internal staging artifacts: /test-height.html, /test-height2.html, /story-title-sample.html, /3d-sample.html, and /duolingo-clone/. Fix: remove test/prototype pages from production builds.",
-          ai_p22_t: "Duplicate /jump & ./jump.html Both Return HTTP 200",
-          ai_p22_d: "The homepage links to both https://wagzak.io/jump and ./jump.html, and both return HTTP 200 independently instead of canonicalizing. Fix: unify links to /jump and 301-redirect /jump.html.",
-          ai_p23_t: "ZemiNa Sitemap at 46 MB (Google Hard Limit: 50 MB)",
-          ai_p23_d: "sitemap.xml notes ZemiNa's sitemap already weighs 46 MB—dangerously close to Google's 50 MB ceiling. Fix: auto-shard into gzipped .xml.gz chunks under 10 MB each.",
-          ai_p24_t: "96 of 147 Images Carry Empty alt=\"\" Attributes",
-          ai_p24_d: "65% of <img> tags have empty alt=\"\". Fix: reserve empty alt strictly for decorative icons and populate localized descriptive alt text on character & app visuals.",
-          ai_ok_t: "Verified Live Strengths (Objective Balance)",
-          ai_ok_1: "All 9 tested routes (/, /en, /es, /services, /jump, /hangul, /shop, run, zemina, play, characters) + robots.txt + sitemap.xml return HTTP 200 with gzip.",
-          ai_ok_2: "Image engineering is strong: 147/147 WebP format, 112/147 lazy-loaded, and 0 missing width/height attributes (low CLS risk).",
-          ai_ok_3: "64/64 external target=\"_blank\" links include rel=\"noopener\", valid JSON-LD, 52 hreflangs, and a 56.4 KB OG banner (< 300 KB).",
-          ai_conc_t: "Agent Auditory Conclusion & 3-Step Fix",
-          ai_conc_d: "WAGZAK already nails WebP delivery, dimensions, and 52-locale reach, but lacks pre-release engineering gates: unresolved meta keys, COPPA-sensitive ad tags in <head>, 0/6 security headers, /ko link leaks, and 44 unbundled assets. Executing (1) build-time meta/bundling, (2) edge security + cross-subdomain locale lock, and (3) CI Playwright QA gates resolves all P0/P1 defects cleanly.",
           lb_prev: "Previous",
           lb_next: "Next",
           toast_hex: "Copied HEX: ",
@@ -2212,40 +2002,6 @@
           open_pdf: "Abrir PDF",
           open_json: "Ver JSON",
           footer_note: "Construido como PoC estático sin backend para Circuscompany (WAGZAK, WAGZAK RUN, WAGZAK PLAY, Quiga).",
-          footer_ai_btn: "Análisis IA",
-          ai_kicker: "Sondeo Automatizado en Vivo · Objetivo: https://wagzak.io/",
-          ai_subtitle: "Auditoría técnica en tiempo real de HTTP, SEO/OpenGraph, localización, cabeceras de seguridad y rendimiento ejecutada directamente contra https://wagzak.io/, /en y /es.",
-          ai_close: "Ocultar AI Analysis",
-          ai_m1_lbl: "Salud de Rutas en Vivo",
-          ai_m2_lbl: "Activos Sin Empaquetar",
-          ai_m3_lbl: "Seguridad y Privacidad",
-          ai_m4_lbl: "SEO y Sitemap",
-          ai_p01_t: "Claves i18n Crudas (\"meta.title\" / \"meta.description\") en el HTML en Vivo",
-          ai_p01_d: "En /, /en y /es, el HTML del servidor entrega literalmente \"meta.title\" y \"meta.description\" en meta description, og:title, og:description, twitter:title y twitter:description. Los bots de WhatsApp, LinkedIn y Google no ejecutan JS cliente y muestran claves rotas. Solución: pre-renderizar meta tags traducidos en el build.",
-          ai_p02_t: "Google AdSense (ca-pub-3743470385048853) y GA4 (G-C5ZNRWJBB8) en Landing Infantil",
-          ai_p02_d: "Tanto adsbygoogle.js como gtag.js se cargan directo en el <head> de un sitio EdTech para niños. Además del golpe al rendimiento, inyectar redes publicitarias en páginas infantiles activa obligaciones estrictas de COPPA / GDPR-K. Solución: aislar scripts publicitarios tras filtros de adultos/padres y activar flags de privacidad infantil.",
-          ai_p03_t: "0 / 6 Cabeceras HTTP de Seguridad Defensivas Configuradas",
-          ai_p03_d: "Google Frontend sirve el dominio sin Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy ni Permissions-Policy. Solución: inyectar las 6 cabeceras en la capa CDN/proxy inverso.",
-          ai_p11_t: "Enlaces Fijos a /ko Dentro de la Página en Español (/es)",
-          ai_p11_d: "En https://wagzak.io/es (html lang=\"es\"), la navegación/tarjetas siguen apuntando a https://zemina.wagzak.io/ko/contents y https://talk.quiga.io/ko, devolviendo a familias hispanohablantes a interfaces en coreano. Solución: propagar el idioma activo entre subdominios.",
-          ai_p12_t: "Contradicción en robots.txt Anula la Protección de IP de Personajes",
-          ai_p12_d: "robots.txt bloquea /assets/images/characters/, /character-page/ y /story/ bajo User-agent: * (# Character IP Image Protection), pero más abajo otorga Allow: / explícito a GPTBot, ChatGPT-User, Google-Extended, anthropic-ai, Claude-Web y Mediapartners-Google, anulando la regla *. Solución: repetir los Disallow dentro de cada bloque de bot.",
-          ai_p13_t: "44 Activos Sueltos, CSS Duplicado, 6 Scripts Bloqueantes y max-age=0",
-          ai_p13_d: "HTML de 175.6 KB (TTFB 1,101 ms) carga 18 CSS separados—con /css/fonts/pretendard-subset.css duplicado dos veces—más 26 JS externos (6 bloqueantes sin defer/async), 5 scripts inline (17.3 KB), versionado manual ?v=, Cache-Control: public, max-age=0 y sin ETag. Solución: empaquetar con Vite, deduplicar CSS y activar caché en edge.",
-          ai_p21_t: "Rutas de Prueba y Clones Expuestas en robots.txt",
-          ai_p21_d: "robots.txt revela rutas internas en producción: /test-height.html, /test-height2.html, /story-title-sample.html, /3d-sample.html y /duolingo-clone/. Solución: excluir archivos de laboratorio antes de desplegar.",
-          ai_p22_t: "Rutas Duplicadas /jump y ./jump.html Ambas Responden HTTP 200",
-          ai_p22_d: "La home enlaza tanto a https://wagzak.io/jump como a ./jump.html, y ambas devuelven HTTP 200 en paralelo sin redirección canónica. Solución: unificar enlaces a /jump y aplicar redirección 301 desde /jump.html.",
-          ai_p23_t: "Sitemap de ZemiNa en 46 MB (Límite Máximo de Google: 50 MB)",
-          ai_p23_d: "El propio sitemap.xml advierte que el sitemap de ZemiNa pesa ya 46 MB, rozando el límite duro de 50 MB de Google Search Console. Solución: particionar automáticamente en .xml.gz menores a 10 MB.",
-          ai_p24_t: "96 de 147 Imágenes Tienen alt=\"\" Vacío",
-          ai_p24_d: "El 65% de las etiquetas <img> llevan alt=\"\" vacío. Solución: reservar alt vacío solo para iconos decorativos y poblar descripciones localizadas en ilustraciones de personajes y apps.",
-          ai_ok_t: "Fortalezas Verificadas en Vivo (Balance Objetivo)",
-          ai_ok_1: "Las 9 rutas probadas (/, /en, /es, /services, /jump, /hangul, /shop, run, zemina, play, characters) + robots.txt + sitemap.xml responden HTTP 200 con gzip.",
-          ai_ok_2: "Excelente ingeniería de imágenes: 147/147 en WebP, 112/147 con loading=\"lazy\" y 0 imágenes sin width/height (bajo riesgo de CLS).",
-          ai_ok_3: "64/64 enlaces target=\"_blank\" incluyen rel=\"noopener\", JSON-LD válido, 52 hreflangs y banner OpenGraph de 56.4 KB (< 300 KB).",
-          ai_conc_t: "Conclusión del Agente y Plan de 3 Pasos",
-          ai_conc_d: "WAGZAK ya acierta en entrega WebP, dimensiones y alcance en 52 idiomas, pero carece de compuertas técnicas pre-lanzamiento: claves meta sin resolver, tags publicitarios sensibles a COPPA en <head>, 0/6 cabeceras de seguridad, fugas /ko y 44 activos sin bundler. Ejecutar (1) pre-renderizado meta + Vite, (2) cabeceras en edge + bloqueo de idioma entre subdominios, y (3) gates Playwright en CI resuelve todos los P0/P1 de raíz.",
           lb_prev: "Anterior",
           lb_next: "Siguiente",
           toast_hex: "HEX copiado: ",
@@ -2393,40 +2149,6 @@
           open_pdf: "PDF 열기",
           open_json: "JSON 보기",
           footer_note: "서커스컴퍼니(WAGZAK, WAGZAK RUN, WAGZAK PLAY, Quiga)를 위해 백엔드 없이 구축된 정적 PoC.",
-          footer_ai_btn: "AI 분석",
-          ai_kicker: "실시간 자동 점검 · 대상: https://wagzak.io/",
-          ai_subtitle: "실제 운영 중인 https://wagzak.io/, /en, /es 엔드포인트를 직접 테스트한 HTTP, SEO/OpenGraph, 로컬라이제이션, 보안 헤더 및 성능 감사 결과입니다.",
-          ai_close: "AI Analysis 닫기",
-          ai_m1_lbl: "실시간 경로 상태",
-          ai_m2_lbl: "미번들 에셋 현황",
-          ai_m3_lbl: "보안 및 개인정보",
-          ai_m4_lbl: "SEO 및 사이트맵",
-          ai_p01_t: "라이브 HTML에 미치환 i18n 키(\"meta.title\" / \"meta.description\") 노출",
-          ai_p01_d: "/, /en, /es 모두 서버 HTML의 meta description, og:title, og:description, twitter:title, twitter:description에 \"meta.title\" 문자열이 그대로 출력됩니다. 소셜/검색 크롤러는 클라이언트 JS를 기다리지 않아 링크 미리보기가 깨집니다. 해결: 빌드 타임 다국어 메타 사전 렌더링.",
-          ai_p02_t: "아동용 랜딩 페이지 <head> 내 Google AdSense(ca-pub-3743470385048853) & GA4 로드",
-          ai_p02_d: "유아 에듀테크 서비스 <head>에 adsbygoogle.js와 gtag.js가 직접 로드됩니다. 렌더링 지연뿐만 아니라 아동 대상 페이지의 광고 스크립트는 COPPA / GDPR-K 규제 준수 이슈를 유발합니다. 해결: 성인/보호자 게이트 뒤로 분리 및 아동 보호 플래그 강제.",
-          ai_p03_t: "표준 방어용 HTTP 보안 헤더 6종 전체 미적용 (0/6)",
-          ai_p03_d: "Strict-Transport-Security, Content-Security-Policy, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy가 모두 누락되어 있습니다. 해결: CDN/리버스 프록시 계층에서 6종 헤더 일괄 주입.",
-          ai_p11_t: "스페인어(/es) 페이지 내 /ko 하드코딩 아웃바운드 링크 잔존",
-          ai_p11_d: "wagzak.io/es(html lang=\"es\") 내 링크가 여전히 https://zemina.wagzak.io/ko/contents와 https://talk.quiga.io/ko로 연결되어 스페인어 사용자를 한국어 화면으로 되돌립니다. 해결: 서브도메인 간 언어 상태 공유.",
-          ai_p12_t: "robots.txt 모순 규칙으로 캐릭터 IP 이미지 보호 무력화",
-          ai_p12_d: "User-agent: * 에서는 /assets/images/characters/ 등을 차단(# Character IP Image Protection)했으나, 하단에서 GPTBot, ChatGPT-User, Google-Extended, anthropic-ai, Claude-Web, Mediapartners-Google에 Allow: /를 명시해 차단이 무효화됩니다. 해결: 각 봇 그룹 내에도 동일 Disallow 명시.",
-          ai_p13_t: "44개 미번들 에셋, 중복 CSS, 렌더 차단 JS 6개 및 max-age=0",
-          ai_p13_d: "175.6 KB HTML(1,101ms TTFB)이 CSS 18개(/css/fonts/pretendard-subset.css 2회 중복 포함), 외부 JS 26개(defer/async 없는 차단 6개), 인라인 JS 5개(17.3 KB), Cache-Control: public, max-age=0, ETag 없음 상태로 서빙됩니다. 해결: Vite 번들링, CSS 중복 제거 및 엣지 캐싱.",
-          ai_p21_t: "robots.txt에 테스트 및 클론 경로 노출",
-          ai_p21_d: "운영 robots.txt에 /test-height.html, /test-height2.html, /story-title-sample.html, /3d-sample.html, /duolingo-clone/ 경로가 노출되어 있습니다. 해결: 프로덕션 빌드에서 테스트 파일 제거.",
-          ai_p22_t: "중복 경로 /jump 와 ./jump.html 모두 HTTP 200 응답",
-          ai_p22_d: "홈에서 https://wagzak.io/jump와 ./jump.html을 혼용하고 두 경로 모두 200 OK를 반환해 페이지가 중복됩니다. 해결: /jump로 링크 통일 및 301 리다이렉트 적용.",
-          ai_p23_t: "ZemiNa 사이트맵 용량 46 MB (Google 상한 50 MB 임박)",
-          ai_p23_d: "sitemap.xml 주석상 ZemiNa 사이트맵이 이미 46 MB로 Google Search Console 한도(50 MB)에 근접했습니다. 해결: 10 MB 이하 .xml.gz 샤드로 자동 분할.",
-          ai_p24_t: "이미지 147개 중 96개가 빈 alt=\"\" 속성",
-          ai_p24_d: "<img> 태그의 65%가 빈 alt=\"\"를 사용합니다. 해결: 장식 요소 외 캐릭터·앱 이미지에는 다국어 설명 alt 텍스트 적용.",
-          ai_ok_t: "실시간 검증된 강점 (객관적 균형 평가)",
-          ai_ok_1: "테스트한 9개 경로(/, /en, /es, /services, /jump, /hangul, /shop, run, zemina, play, characters) 및 robots.txt, sitemap.xml 모두 HTTP 200 + gzip 정상.",
-          ai_ok_2: "뛰어난 이미지 최적화: 147/147 WebP 포맷, 112/147 lazy-loading, width/height 누락 0건(낮은 CLS 위험).",
-          ai_ok_3: "외부 target=\"_blank\" 64/64 모두 rel=\"noopener\" 적용, 유효한 JSON-LD, 52개 hreflang, 56.4 KB OG 배너(< 300 KB).",
-          ai_conc_t: "AI 에이전트 감사 결론 및 3단계 개선안",
-          ai_conc_d: "WAGZAK은 WebP 최적화와 52개 언어 라우팅 기반이 탄탄하지만 출시 전 엔지니어링 게이트(메타 키 치환, 아동 페이지 내 COPPA 민감 태그, 보안 헤더 0/6, /ko 링크 누수, 44개 미번들 에셋)가 비어 있습니다. (1) 빌드 타임 메타/번들링, (2) 엣지 보안·서브도메인 언어 잠금, (3) CI Playwright QA 게이트 적용 시 모든 P0/P1을 깔끔히 해결할 수 있습니다.",
           lb_prev: "이전",
           lb_next: "다음",
           toast_hex: "HEX 복사됨: ",
@@ -2762,33 +2484,6 @@
             clayFrameInit.contentWindow.postMessage({ type: 'ppuri-locale', lang: currentLang }, '*');
           }
         });
-      }
-
-      // Hidden AI Analysis Section Toggle ("Sergio AI Agent Auditory")
-      const aiSection = document.getElementById('ai-analysis');
-      const openAiBtn = document.getElementById('open-ai-analysis-btn');
-      const closeAiBtn = document.getElementById('close-ai-analysis-btn');
-
-      function setAiAnalysisOpen(open, shouldScroll) {
-        if (!aiSection) return;
-        aiSection.classList.toggle('hidden', !open);
-        if (openAiBtn) openAiBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-        if (open && shouldScroll) {
-          aiSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-        }
-      }
-
-      if (openAiBtn && aiSection) {
-        openAiBtn.addEventListener('click', () => {
-          const willOpen = aiSection.classList.contains('hidden');
-          setAiAnalysisOpen(willOpen, willOpen);
-        });
-      }
-      if (closeAiBtn) {
-        closeAiBtn.addEventListener('click', () => setAiAnalysisOpen(false, false));
-      }
-      if (window.location.hash === '#ai-analysis') {
-        setAiAnalysisOpen(true, true);
       }
 
       // Scrollspy active desktop nav link
